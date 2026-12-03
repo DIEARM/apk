@@ -5,85 +5,88 @@
     android:orientation="vertical"
     android:background="@color/background">
 
-    <!-- ═══ HEADER GRADIENTE ═══ -->
+    <!-- ═══ CABECERA ═══ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:background="@drawable/gradient_header"
-        android:padding="24dp"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="22dp"
         android:elevation="6dp">
 
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="4dp"
+            android:background="@drawable/logo_badge_bg"
+            android:src="@drawable/sie_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/sie_name" />
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Zoho TPV Manager"
-                    android:textColor="@color/text_on_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tv_device_model"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="--"
-                    android:textColor="#CCFFFFFF"
-                    android:textSize="13sp"
-                    android:layout_marginTop="4dp" />
-
-            </LinearLayout>
-
-            <!-- Status Chip -->
             <TextView
-                android:id="@+id/chip_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="● EN LÍNEA"
-                android:textSize="11sp"
+                android:text="@string/sie_name"
+                android:textColor="#B3FFFFFF"
+                android:textSize="10sp"
                 android:textStyle="bold"
-                android:textColor="@color/chip_online_text"
-                android:background="@drawable/chip_online"
-                android:gravity="center" />
+                android:letterSpacing="0.2"
+                android:layout_marginBottom="3dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/text_on_primary"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.01" />
+
+            <TextView
+                android:id="@+id/tv_device_model"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_tagline"
+                android:textColor="#CCFFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="3dp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/chip_status"
+            style="@style/Chip"
+            android:text="@string/chip_offline"
+            android:textColor="@color/chip_offline_text"
+            android:background="@drawable/chip_offline" />
     </LinearLayout>
 
-    <!-- ═══ CONTENIDO SCROLL ═══ -->
+    <!-- ═══ CONTENIDO ═══ -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp"
-        android:clipToPadding="false">
+        android:clipToPadding="false"
+        android:scrollbarStyle="outsideOverlay">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ═══ CARD: ESTADO ZOHO ═══ -->
-            <LinearLayout
-                style="@style/CardContainer"
-                android:orientation="vertical">
-
-                <TextView style="@style/SectionTitle"
-                    android:text="ESTADO ZOHO ASSIST" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/divider"
-                    android:layout_marginBottom="8dp" />
+            <!-- CARD: ZOHO ASSIST -->
+            <LinearLayout style="@style/CardContainer" android:orientation="vertical">
+                <TextView style="@style/SectionTitle" android:text="@string/card_zoho" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -93,161 +96,312 @@
 
                     <ImageView
                         android:id="@+id/iv_zoho_status"
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
                         android:src="@drawable/dot_red"
-                        android:layout_marginEnd="8dp" />
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null" />
 
                     <TextView
                         android:id="@+id/tv_zoho_status"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="No instalado"
+                        android:text="@string/status_not_installed"
                         android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary" />
 
                     <TextView
                         android:id="@+id/tv_zoho_version_card"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/Chip"
                         android:text="--"
+                        android:textColor="@color/text_secondary"
+                        android:background="@drawable/chip_offline" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tv_zoho_package"
+                    style="@style/StatusRow"
+                    android:text="@string/label_package"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary" />
+
+                <ProgressBar
+                    android:id="@+id/install_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="@color/primary"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- CARD: SERVICIOS -->
+            <LinearLayout style="@style/CardContainer" android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:text="@string/card_services" />
+
+                    <TextView
+                        android:id="@+id/chip_services_status"
+                        style="@style/Chip"
+                        android:text="PENDIENTE"
+                        android:textColor="@color/chip_warn_text"
+                        android:background="@drawable/chip_warn" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <ImageView
+                        android:id="@+id/iv_accessibility"
+                        android:layout_width="10dp" android:layout_height="10dp"
+                        android:src="@drawable/dot_red"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/tv_accessibility_status"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_accessibility"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary" />
+
+                    <Button
+                        android:id="@+id/btn_enable_accessibility"
+                        style="@style/ButtonOutline"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:minWidth="0dp"
+                        android:layout_marginTop="0dp"
                         android:textSize="12sp"
-                        android:textColor="@color/text_secondary" />
+                        android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:paddingTop="6dp" android:paddingBottom="6dp"
+                        android:background="@drawable/btn_warning_bg"
+                        android:textColor="@color/warning"
+                        android:text="@string/btn_enable_accessibility" />
                 </LinearLayout>
-            </LinearLayout>
 
-            <!-- ═══ CARD: SERVICIOS ═══ -->
-            <LinearLayout
-                style="@style/CardContainer"
-                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
 
-                <TextView style="@style/SectionTitle"
-                    android:text="SERVICIOS DEL SISTEMA" />
+                    <ImageView
+                        android:id="@+id/iv_admin"
+                        android:layout_width="10dp" android:layout_height="10dp"
+                        android:src="@drawable/dot_red"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/tv_device_admin_status"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_device_admin"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary" />
+
+                    <Button
+                        android:id="@+id/btn_enable_admin"
+                        style="@style/ButtonOutline"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:minWidth="0dp"
+                        android:layout_marginTop="0dp"
+                        android:textSize="12sp"
+                        android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:paddingTop="6dp" android:paddingBottom="6dp"
+                        android:background="@drawable/btn_danger_bg"
+                        android:textColor="@color/error"
+                        android:text="@string/btn_enable_admin" />
+                </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
+                    android:layout_marginTop="8dp"
                     android:layout_marginBottom="8dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingVertical="4dp">
-                    <ImageView android:layout_width="10dp" android:layout_height="10dp"
-                        android:id="@+id/iv_accessibility" android:src="@drawable/dot_red"
-                        android:layout_marginEnd="8dp" />
-                    <TextView android:id="@+id/tv_accessibility_status"
-                        style="@style/StatusRow" android:text="Accesibilidad: --" />
-                </LinearLayout>
+                    android:gravity="center_vertical">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingVertical="4dp">
-                    <ImageView android:layout_width="10dp" android:layout_height="10dp"
-                        android:id="@+id/iv_admin" android:src="@drawable/dot_red"
-                        android:layout_marginEnd="8dp" />
-                    <TextView android:id="@+id/tv_device_admin_status"
-                        style="@style/StatusRow" android:text="Device Admin: --" />
-                </LinearLayout>
+                    <ImageView
+                        android:id="@+id/iv_service"
+                        android:layout_width="10dp" android:layout_height="10dp"
+                        android:src="@drawable/dot_amber"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingVertical="4dp">
-                    <ImageView android:layout_width="10dp" android:layout_height="10dp"
-                        android:id="@+id/iv_service" android:src="@drawable/dot_green"
-                        android:layout_marginEnd="8dp" />
-                    <TextView android:id="@+id/tv_service_status"
-                        style="@style/StatusRow" android:text="Servicio: Activo" />
+                    <TextView
+                        android:id="@+id/tv_service_status"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_service"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ═══ CARD: INFO DISPOSITIVO ═══ -->
-            <LinearLayout
-                style="@style/CardContainer"
-                android:orientation="vertical">
-
-                <TextView style="@style/SectionTitle"
-                    android:text="INFORMACIÓN DEL DISPOSITIVO" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/divider"
-                    android:layout_marginBottom="8dp" />
+            <!-- CARD: DISPOSITIVO -->
+            <LinearLayout style="@style/CardContainer" android:orientation="vertical">
+                <TextView style="@style/SectionTitle" android:text="@string/card_device" />
 
                 <TextView android:id="@+id/tv_android_version"
-                    style="@style/StatusRow" android:text="Android: --" />
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_memory"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_android_version" />
+
                 <TextView android:id="@+id/tv_battery"
-                    style="@style/StatusRow" android:text="Batería: --" />
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_battery"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_battery" />
+
                 <TextView android:id="@+id/tv_storage"
-                    style="@style/StatusRow" android:text="Almacenamiento: --" />
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_storage"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_storage" />
+
+                <TextView android:id="@+id/tv_network"
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_wifi"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_connection" />
             </LinearLayout>
 
-            <!-- ═══ BOTONES ACCIÓN ═══ -->
+            <!-- CARD: SIE -->
+            <LinearLayout style="@style/CardContainer" android:orientation="vertical">
+                <TextView style="@style/SectionTitle" android:text="@string/card_sie" />
+                <TextView style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_pin"
+                    android:drawableTint="@color/primary"
+                    android:text="@string/sie_address" />
+                <TextView style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_phone"
+                    android:drawableTint="@color/primary"
+                    android:text="@string/sie_phone" />
+                <TextView style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_mail"
+                    android:drawableTint="@color/primary"
+                    android:text="@string/sie_email" />
+            </LinearLayout>
+
+            <!-- ACCIONES -->
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="8dp"
+                android:text="ACCIONES RÁPIDAS" />
+
             <Button
                 android:id="@+id/btn_install"
                 style="@style/ButtonPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬇  INSTALAR ZOHO ASSIST" />
+                android:drawableStart="@drawable/ic_install"
+                android:drawableTint="@color/text_on_primary"
+                android:text="@string/btn_install_zoho" />
+
+            <Button
+                android:id="@+id/btn_reinstall"
+                style="@style/ButtonOutline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_refresh"
+                android:drawableTint="@color/primary"
+                android:text="@string/btn_reinstall_zoho"
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btn_check_updates"
                 style="@style/ButtonOutline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔄  Verificar Actualizaciones" />
+                android:drawableStart="@drawable/ic_refresh"
+                android:drawableTint="@color/primary"
+                android:text="@string/btn_check_updates" />
 
             <Button
                 android:id="@+id/btn_dashboard"
                 style="@style/ButtonOutline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📊  Panel de Control Completo" />
+                android:drawableStart="@drawable/ic_dashboard"
+                android:drawableTint="@color/primary"
+                android:text="@string/btn_dashboard" />
 
             <Button
                 android:id="@+id/btn_health_check"
                 style="@style/ButtonOutline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔍  Diagnóstico Rápido" />
+                android:drawableStart="@drawable/ic_diagnose"
+                android:drawableTint="@color/primary"
+                android:text="@string/btn_health_check" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/divider"
-                android:layout_marginVertical="12dp" />
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp" />
 
             <Button
                 android:id="@+id/btn_reboot"
                 style="@style/ButtonOutline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⏻  Reiniciar Dispositivo"
-                android:textColor="@color/error" />
+                android:background="@drawable/btn_danger_bg"
+                android:textColor="@color/error"
+                android:drawableStart="@drawable/ic_power"
+                android:drawableTint="@color/error"
+                android:text="@string/btn_reboot" />
 
-            <!-- Footer -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Zoho TPV Manager v1.0 · Uso interno"
+                android:text="@string/footer"
                 android:textSize="11sp"
                 android:textColor="@color/text_hint"
                 android:gravity="center"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginBottom="24dp" />
 
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

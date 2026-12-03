@@ -1,38 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Primary -->
+    <!-- Marca SIE -->
     <color name="primary">#FF1565C0</color>
-    <color name="primary_dark">#FF0D47A1</color>
+    <color name="primary_dark">#FF0D3B8F</color>
     <color name="primary_light">#FF1E88E5</color>
-    <color name="accent">#FF00BFA5</color>
+    <color name="primary_container">#FFE3F0FF</color>
+    <color name="accent">#FF00A896</color>
 
-    <!-- Status -->
-    <color name="success">#FF43A047</color>
-    <color name="warning">#FFFFA000</color>
-    <color name="error">#FFE53935</color>
-    <color name="info">#FF039BE5</color>
+    <!-- Estados -->
+    <color name="success">#FF2E7D32</color>
+    <color name="warning">#FFEF6C00</color>
+    <color name="error">#FFC62828</color>
 
-    <!-- Surfaces -->
-    <color name="background">#FFF5F7FA</color>
+    <!-- Superficies y tipografía -->
+    <color name="background">#FFF4F6FA</color>
     <color name="surface">#FFFFFFFF</color>
     <color name="card_bg">#FFFFFFFF</color>
-
-    <!-- Text -->
-    <color name="text_primary">#FF212121</color>
-    <color name="text_secondary">#FF757575</color>
+    <color name="card_stroke">#FFE0E5EC</color>
+    <color name="text_primary">#FF1A1C1E</color>
+    <color name="text_secondary">#FF5F6368</color>
     <color name="text_on_primary">#FFFFFFFF</color>
-    <color name="text_hint">#FFBDBDBD</color>
+    <color name="text_hint">#FF8A9199</color>
+    <color name="divider">#FFE1E6ED</color>
 
-    <!-- Gradient -->
-    <color name="gradient_start">#FF1565C0</color>
-    <color name="gradient_end">#FF0D47A1</color>
-
-    <!-- Dividers -->
-    <color name="divider">#FFE0E0E0</color>
-
-    <!-- Chips -->
+    <!-- Cabecera y chips -->
+    <color name="gradient_start">#FF1E88E5</color>
+    <color name="gradient_end">#FF0D3B8F</color>
     <color name="chip_online_bg">#FFE8F5E9</color>
-    <color name="chip_online_text">#FF2E7D32</color>
+    <color name="chip_online_text">#FF1B5E20</color>
     <color name="chip_offline_bg">#FFFFEBEE</color>
-    <color name="chip_offline_text">#FFC62828</color>
+    <color name="chip_offline_text">#FFB71C1C</color>
+    <color name="chip_warn_bg">#FFFFF3E0</color>
+    <color name="chip_warn_text">#FFE65100</color>
+    <color name="launcher_bg">#FFFFFFFF</color>
 </resources>

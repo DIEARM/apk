@@ -10,12 +10,14 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.StatFs;
-import android.widget.Button;
 import android.widget.TextView;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 
 public class DeviceDashboardActivity extends Activity {
+
+    private static final String ZOHO_PKG = "com.zoho.assist.agent";
 
     private TextView tvDevice, tvBattery, tvStorage, tvRam, tvUptime;
     private TextView tvModel, tvAndroid, tvSdk, tvZoho, tvNetwork;
@@ -31,6 +33,13 @@ public class DeviceDashboardActivity extends Activity {
         loadDetails();
 
         findViewById(getResId("btn_back")).setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadMetrics();
+        loadDetails();
     }
 
     private void bindViews() {
@@ -49,59 +58,53 @@ public class DeviceDashboardActivity extends Activity {
     private void loadMetrics() {
         tvDevice.setText(Build.MANUFACTURER + " " + Build.MODEL);
 
-        // Batería
-        Intent batIntent = registerReceiver(null,
-            new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        if (batIntent != null) {
-            int level = batIntent.getIntExtra(
-                android.os.BatteryManager.EXTRA_LEVEL, -1);
-            int scale = batIntent.getIntExtra(
-                android.os.BatteryManager.EXTRA_SCALE, 100);
-            int pct = (int)(level * 100f / scale);
-
-            String icon = pct > 75 ? "🟢 " : pct > 30 ? "🟡 " : "🔴 ";
-            tvBattery.setText(icon + pct + "%");
-
-            int plugged = batIntent.getIntExtra(
-                android.os.BatteryManager.EXTRA_PLUGGED, -1);
-            if (plugged > 0) tvBattery.append(" ⚡");
+        Intent bat = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (bat != null) {
+            int level = bat.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1);
+            int scale = bat.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100);
+            int pct = (int) (level * 100f / scale);
+            int plugged = bat.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, -1);
+            tvBattery.setText(pct + "%" + (plugged > 0 ? "  +" : ""));
+            tvBattery.setTextColor(getColorRes(
+                pct > 30 ? (pct > 75 ? "success" : "warning") : "error"));
+        } else {
+            tvBattery.setText("--");
         }
 
-        // Almacenamiento
         try {
             StatFs stat = new StatFs(Environment.getDataDirectory().getPath());
             long total = stat.getBlockCountLong() * stat.getBlockSizeLong();
             long free = stat.getAvailableBlocksLong() * stat.getBlockSizeLong();
-            long usedPct = (total - free) * 100 / total;
-            tvStorage.setText(free / (1024 * 1024) + " MB\n" + usedPct + "% usado");
+            long usedPct = total > 0 ? (total - free) * 100 / total : 0;
+            tvStorage.setText(formatBytes(free) + "\n" + usedPct + "% usado");
         } catch (Exception e) {
             tvStorage.setText("--");
         }
 
-        // RAM
-        try {
-            BufferedReader reader = new BufferedReader(
-                new FileReader("/proc/meminfo"));
-            String line;
-            long totalRam = 0, freeRam = 0;
-            while ((line = reader.readLine()) != null) {
-                if (line.startsWith("MemTotal:"))
-                    totalRam = parseKb(line);
-                if (line.startsWith("MemAvailable:"))
-                    freeRam = parseKb(line);
+        // Optimización: Leer memoria solo si es necesario o usar un hilo secundario
+        // para evitar bloqueos en el hilo principal (UI thread).
+        new Thread(() -> {
+            try {
+                BufferedReader reader = new BufferedReader(new FileReader("/proc/meminfo"));
+                String line;
+                long totalRam = 0, freeRam = 0;
+                while ((line = reader.readLine()) != null) {
+                    if (line.startsWith("MemTotal:")) totalRam = parseKb(line);
+                    if (line.startsWith("MemAvailable:")) freeRam = parseKb(line);
+                }
+                reader.close();
+                if (totalRam > 0 && freeRam > 0) {
+                    final String ramText = formatBytes(freeRam * 1024) + "\n"
+                        + ((totalRam - freeRam) * 100 / totalRam) + "% usado";
+                    runOnUiThread(() -> tvRam.setText(ramText));
+                } else {
+                    runOnUiThread(() -> tvRam.setText("--"));
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> tvRam.setText("--"));
             }
-            reader.close();
-            if (totalRam > 0 && freeRam > 0) {
-                tvRam.setText(freeRam / 1024 + " MB\n" +
-                    ((totalRam - freeRam) * 100 / totalRam) + "% usado");
-            } else {
-                tvRam.setText("--");
-            }
-        } catch (Exception e) {
-            tvRam.setText("--");
-        }
+        }).start();
 
-        // Uptime
         try {
             long uptime = android.os.SystemClock.elapsedRealtime() / 1000;
             long h = uptime / 3600;
@@ -117,36 +120,54 @@ public class DeviceDashboardActivity extends Activity {
         tvAndroid.setText("Android: " + Build.VERSION.RELEASE);
         tvSdk.setText("SDK: " + Build.VERSION.SDK_INT);
 
-        // Zoho Assist
         try {
             android.content.pm.PackageInfo pi = getPackageManager()
-                .getPackageInfo("com.zoho.assist.agent", 0);
-            tvZoho.setText("Zoho Assist: v" + pi.versionName + " ✅");
+                .getPackageInfo(ZOHO_PKG, 0);
+            tvZoho.setText("Zoho Assist: v" + pi.versionName);
+            tvZoho.setTextColor(getColorRes("success"));
         } catch (Exception e) {
-            tvZoho.setText("Zoho Assist: No instalado ❌");
+            tvZoho.setText("Zoho Assist: no instalado");
+            tvZoho.setTextColor(getColorRes("error"));
         }
 
-        // Network
         ConnectivityManager cm = (ConnectivityManager)
             getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo ni = cm != null ? cm.getActiveNetworkInfo() : null;
         if (ni != null && ni.isConnected()) {
-            String type = ni.getTypeName().toUpperCase();
-            tvNetwork.setText("Red: " + type + " ● Conectado");
+            tvNetwork.setText("Red: " + ni.getTypeName().toUpperCase() + " conectada");
+            tvNetwork.setTextColor(getColorRes("success"));
         } else {
-            tvNetwork.setText("Red: Sin conexión");
+            tvNetwork.setText("Red: sin conexión");
+            tvNetwork.setTextColor(getColorRes("error"));
         }
     }
 
     private long parseKb(String line) {
         String[] parts = line.split("\\s+");
         for (String p : parts) {
-            try { return Long.parseLong(p); } catch (NumberFormatException ignored) {}
+            try { return Long.parseLong(p); } catch (NumberFormatException ignored) { }
         }
         return 0;
     }
 
+    private String formatBytes(long bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024) + " KB";
+        if (bytes < 1024L * 1024 * 1024) return (bytes / (1024 * 1024)) + " MB";
+        return String.format("%.1f GB", bytes / (1024.0 * 1024 * 1024));
+    }
+
     private int getResId(String name) {
         return getResources().getIdentifier(name, "id", getPackageName());
+    }
+
+    @SuppressWarnings("deprecation")
+    private int getColorRes(String name) {
+        int id = getResources().getIdentifier(name, "color", getPackageName());
+        if (id == 0) return 0xFF000000;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            return getResources().getColor(id, getTheme());
+        }
+        return getResources().getColor(id);
     }
 }

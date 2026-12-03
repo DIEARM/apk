@@ -1,0 +1,67 @@
+PRUEBA COMPLETA — ANDROID 7.0 (API 24) — v1.2.1
+================================================
+
+Fecha: 27/11/2026 09:33 - 09:56
+APK probado: android/app/build/outputs/apk/release/app-release.apk
+versionCode 121 / versionName 1.2.1 / minSdk 24 / targetSdk 34
+Firma: v1 (JAR) + v2 (APK Signature Scheme v2)
+APK final: releases/zoho_tpv_manager_v1.2.1.apk (16.812.873 bytes)
+
+ENTORNO
+-------
+Emulador AVD "android7": Android 7.0, API 24, x86, 320x640, density 160
+Compilación: Gradle 8.2.1 + AGP 8.2.2 + JDK 17 (Temurin 17.0.19)
+
+COMPILACIÓN
+-----------
+- gradle assembleRelease --offline : BUILD SUCCESSFUL (1m41s)
+- lintVitalRelease                 : 0 errores
+- lintRelease                      : 0 errores, 268 warnings
+                                     (mayoría ScopedStorage, no afectan a API 24)
+- aapt2 dump badging               : sdkVersion:'24' targetSdkVersion:'34'
+
+PRUEBAS FUNCIONALES EN ANDROID 7.0
+----------------------------------
+ 1. Instalación del APK ................ OK  (Streamed Install, Success)
+ 2. Arranque MainActivity .............. OK  (Displayed +684ms, sin FATAL)
+ 3. Panel de control completo .......... OK  (Android 7.0 / SDK 24 / Zoho v1.44.2)
+ 4. Diagnóstico rápido ................. OK  (Red OK, Zoho OK, resto PENDIENTE)
+ 5. Verificar actualizaciones .......... OK  (incluido=1.44.2 instalado=162
+                                              usable=true -> no contacta repo)
+ 6. Reinstalar Zoho Assist ............. OK  (status=0 INSTALL_SUCCEEDED)
+ 7. 3 ciclos de reinstalación seguidos . OK  (los 3 status=0 INSTALL_SUCCEEDED)
+ 8. Abrir Zoho Assist .................. OK  (OnBoardActivity en primer plano)
+ 9. Accesibilidad ...................... OK  (abre AccessibilitySettingsActivity)
+10. Device Admin ....................... OK  (abre DeviceAdminAdd)
+11. Rotación de pantalla ............... OK  (sin crash, misma Activity)
+12. Reinicio del dispositivo ........... OK  (BOOT_COMPLETED recibido.
+                                              Zoho instalado=true deviceOwner=false)
+13. Borrado de datos + primer arranque . OK  (lee XAPK de assets, sin crash)
+
+PRUEBAS EN ANDROID 14 (API 34) — control de regresión
+-----------------------------------------------------
+14. Instalación y arranque ............. OK  (sin FATAL)
+15. Instalación desatendida de Zoho .... OK  (device owner, status=0
+                                              INSTALL_SUCCEEDED, config.x86_64.apk)
+
+RESULTADO
+---------
+FATAL EXCEPTION en todo el recorrido: 0
+La app funciona de Android 7.0 a Android 14 sin errores de lint.
+
+HALLAZGO Y CORRECCIÓN
+----------------------
+El APK que generaba Gradle salía firmado SOLO con v2: AGP 8.2.2 no aplica
+v1 aunque build.gradle.kts pida enableV1Signing = true (apksigner se salta
+v1 cuando minSdk >= 24). Se ha corregido firmando el APK final con
+apksigner --v1-signing-enabled true --v2-signing-enabled true.
+
+Resultado: v1 = true y v2 = true (verificado con
+apksigner verify --min-sdk-version 22). Esto además permite instalar la
+app en ROMs antiguas que solo verifican firma JAR.
+
+CONCLUSIÓN
+----------
+v1.2.1 es compatible con Android 7 y superior. El APK final
+releases/zoho_tpv_manager_v1.2.1.apk se ha probado en Android 7.0:
+instala, arranca y reinstala Zoho Assist sin un solo crash.

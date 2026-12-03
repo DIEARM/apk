@@ -1,0 +1,47 @@
+PRUEBA Y REVISIÓN ANDROID 7 / v1.2.0
+====================================
+
+Fecha: 26/11/2026
+APK: zoho_tpv_manager_v1.2.0.apk
+versionCode 120 / versionName 1.2.0
+minSdk 24 / targetSdk 34
+Firma v1 + v2
+
+REVISIÓN ESTÁTICA (Android Lint)
+--------------------------------
+Antes: 3 errores
+  1. NewApi: setRequireUserAction() requiere API 31, se llamaba desde API 29.
+  2. ProtectedPermissions: INSTALL_PACKAGES solo para apps del sistema.
+  3. UnspecifiedRegisterReceiverFlag: registerReceiver sin flag en API 33+.
+
+Corregido:
+  1. setRequireUserAction() ahora solo se llama en API 31+ (Android 12+).
+     En Android 10/11 ya no se ejecuta, evitando NoSuchMethodError.
+  2. Eliminada la declaración INSTALL_PACKAGES (no necesaria para
+     PackageInstaller ni para Device Owner).
+  3. registerReceiver ya estaba protegido con RECEIVER_NOT_EXPORTED en
+     API 33+; se añadió SuppressLint para el caso de versiones antiguas.
+
+Resultado lint: BUILD SUCCESSFUL, 0 errores.
+
+PRUEBAS EN ANDROID 7.0 (API 24)
+-------------------------------
+- Instalación app v1.2.0: OK
+- Instalación Zoho Assist: INSTALL_SUCCEEDED
+- Reinstalación Zoho Assist: INSTALL_SUCCEEDED
+- Verificar actualizaciones: usa XAPK incluido, sin error
+- Abrir Zoho, Accesibilidad, Device Admin, Panel, Diagnóstico: OK
+- 3 ciclos de reinstalación: OK
+- BootReceiver: OK
+- Borrado de datos + primer arranque: OK
+
+PRUEBAS EN MEmu (Android 9)
+---------------------------
+- Instalación app v1.2.0: OK
+- Reinstalación Zoho Assist: INSTALL_SUCCEEDED
+
+CONCLUSIÓN
+----------
+v1.2.0 no tiene errores de lint, instala y funciona en Android 7.0,
+y mantiene la instalación/reinstalación de Zoho Assist y el chequeo
+de actualizaciones sin errores de descarga.

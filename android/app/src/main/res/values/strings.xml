@@ -1,31 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Zoho TPV Manager</string>
+    <string name="app_tagline">Gestión de soporte remoto para TPV</string>
     <string name="dashboard_title">Panel de Control TPV</string>
+
     <string name="accessibility_service_description">Servicio de accesibilidad necesario para control remoto, captura de pantalla e inyección de eventos táctiles en sesiones de soporte TPV.</string>
 
+    <!-- Cabecera -->
+    <string name="chip_online">EN LÍNEA</string>
+    <string name="chip_offline">SIN RED</string>
+
+    <!-- Tarjetas -->
+    <string name="card_zoho">ESTADO ZOHO ASSIST</string>
+    <string name="card_services">SERVICIOS DEL SISTEMA</string>
+    <string name="card_device">INFORMACIÓN DEL DISPOSITIVO</string>
+    <string name="card_metrics">MÉTRICAS DEL DISPOSITIVO</string>
+    <string name="card_detail">ESTADO DEL SISTEMA</string>
+
     <!-- Estados -->
-    <string name="status_connected">Conectado</string>
-    <string name="status_disconnected">Desconectado</string>
-    <string name="status_installing">Instalando…</string>
-    <string name="status_updating">Actualizando…</string>
-    <string name="status_error">Error</string>
-    <string name="status_ok">OK</string>
+    <string name="status_installed">Instalado correctamente</string>
+    <string name="status_not_installed">No instalado</string>
+    <string name="status_pending">Pendiente de activar</string>
+    <string name="status_active">Activo</string>
+    <string name="chip_ok">OK</string>
+    <string name="chip_pending">PENDIENTE</string>
 
     <!-- Acciones -->
-    <string name="btn_install_zoho">Instalar Zoho Assist</string>
-    <string name="btn_check_updates">Verificar Actualizaciones</string>
-    <string name="btn_enable_accessibility">Activar Accesibilidad</string>
-    <string name="btn_enable_device_admin">Activar Device Admin</string>
-    <string name="btn_health_check">Diagnóstico</string>
-    <string name="btn_reboot">Reiniciar Dispositivo</string>
+    <string name="btn_install_zoho">INSTALAR ZOHO ASSIST</string>
+    <string name="btn_open_zoho">ABRIR ZOHO ASSIST</string>
+    <string name="btn_reinstall_zoho">REINSTALAR ZOHO ASSIST</string>
+    <string name="btn_check_updates">Verificar actualizaciones</string>
+    <string name="btn_dashboard">Panel de control completo</string>
+    <string name="btn_health_check">Diagnóstico rápido</string>
+    <string name="btn_reboot">Reiniciar dispositivo</string>
+    <string name="btn_back">Volver al inicio</string>
+    <string name="btn_enable_accessibility">Activar</string>
+    <string name="btn_enable_admin">Activar</string>
 
-    <!-- Info -->
+    <!-- Etiquetas -->
+    <string name="label_package">Paquete</string>
     <string name="label_device_model">Modelo</string>
     <string name="label_android_version">Android</string>
+    <string name="label_sdk">SDK</string>
     <string name="label_zoho_version">Zoho Assist</string>
     <string name="label_connection">Conexión</string>
     <string name="label_battery">Batería</string>
     <string name="label_storage">Almacenamiento</string>
+    <string name="label_ram">RAM libre</string>
     <string name="label_uptime">Tiempo activo</string>
+    <string name="label_free">Libre</string>
+    <string name="label_used">usado</string>
+    <string name="label_accessibility">Accesibilidad</string>
+    <string name="label_device_admin">Administrador del dispositivo</string>
+    <string name="label_service">Servicio de instalación</string>
+
+    <string name="footer">Sistemes Informàtics Empordà · suport@sie.es</string>
+    <string name="sie_name">SISTEMES INFORMÀTICS EMPORDÀ</string>
+    <string name="card_sie">SIE · SOPORTE</string>
+    <string name="sie_address">C/Alemanya, 18, Oficina 7 · 17600 Figueres (Girona)</string>
+    <string name="sie_phone">+34 972 513 663</string>
+    <string name="sie_email">suport@sie.es</string>
 </resources>

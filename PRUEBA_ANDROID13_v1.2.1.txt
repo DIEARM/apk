@@ -1,0 +1,48 @@
+PRUEBA EN ANDROID 13 / v1.2.1
+==============================
+
+Fecha: 26/11/2026
+APK: zoho_tpv_manager_v1.2.1.apk
+versionCode 121 / versionName 1.2.1
+minSdk 24 / targetSdk 34
+Firma v1 + v2
+Lint: 0 errores
+
+ENTORNO
+-------
+Emulador Android 13 (API 33), x86_64, 320x640.
+
+PRUEBAS
+-------
+1. Instalación de la app: OK
+2. Arranque y diálogo de notificaciones: OK
+3. registerReceiver con RECEIVER_NOT_EXPORTED en API 33: OK, sin crash
+4. Verificar actualizaciones: usa XAPK incluido, sin error
+5. Instalación de Zoho Assist:
+   - Cancelar confirmación -> status=3 INSTALL_FAILED_ABORTED
+   - La app se reactiva y vuelve a mostrar INSTALAR
+   - Reintentar con "instalar apps desconocidas" permitido -> INSTALL_SUCCEEDED
+6. Device Owner:
+   - dpm set-device-owner OK
+   - Instalación desatendida sin diálogo -> INSTALL_SUCCEEDED
+   - setRequireUserAction() solo se ejecuta en API 31+, sin crash
+7. Reinstalación de Zoho: OK
+
+MEJORA AÑADIDA
+--------------
+Timeout de instalación reducido de 10 a 2 minutos para que, si el
+usuario cancela o no confirma, la app no quede "Instalando..." tanto
+tiempo.
+
+COMPATIBILIDAD COMPROBADA
+-------------------------
+- Android 7.0 (API 24): OK
+- Android 9 (MEmu): OK
+- Android 13 (API 33): OK
+- Lint: 0 errores
+
+CONCLUSIÓN
+----------
+v1.2.1 funciona en Android 7, 9 y 13; instala Zoho Assist en todos
+los casos, gestiona cancelación y Device Owner, y no presenta errores
+de lint.

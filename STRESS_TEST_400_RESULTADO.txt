@@ -1,0 +1,25 @@
+TEST DE ESTRÉS 400 REPETICIONES — Zoho TPV Manager
+====================================================
+
+Fecha: 20/11/2026 10:52
+Entorno: MEmu x86_64, Android 9
+App: com.tpv.zoho.manager v1.1.1 (versionCode 111)
+
+Qué hace el test
+----------------
+- 400 arranques en frío de MainActivity.
+- Cada 4 iteraciones: scroll, apertura de DeviceDashboardActivity, Home, Back.
+- Al finalizar: revisión de buffer de crash y ANR.
+
+Resultado
+---------
+- Iteraciones completadas: 400 / 400
+- FATAL EXCEPTION: 0
+- ANR en com.tpv.zoho.manager: 0
+- App operativa tras el test: sí
+- Zoho Assist instalado: v1.44.2 (x86_64)
+
+Veredicto: APTO
+
+Script: stress_test_400.bat
+Log completo: stress_400.log

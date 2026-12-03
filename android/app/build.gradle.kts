@@ -10,8 +10,9 @@ android {
         applicationId = "com.tpv.zoho.manager"
         minSdk = 24
         targetSdk = 34
-        versionCode = 100
-        versionName = "1.0.0"
+        multiDexEnabled = true
+        versionCode = 121
+        versionName = "1.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -22,6 +23,10 @@ android {
             storePassword = "tpv2026!"
             keyAlias = "zoho_tpv"
             keyPassword = "tpv2026!"
+            // v1 (JAR) + v2 para que también instale en Android 7/ROMs antiguas.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = false
         }
     }
 

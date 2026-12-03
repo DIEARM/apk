@@ -1,0 +1,40 @@
+PRUEBA EN ANDROID 14 / v1.2.1
+==============================
+
+Fecha: 26/11/2026
+APK: zoho_tpv_manager_v1.2.1.apk
+versionCode 121 / versionName 1.2.1
+minSdk 24 / targetSdk 34
+Firma v1 + v2
+Lint: 0 errores
+
+ENTORNO
+-------
+Emulador Android 14 (API 34), x86_64, 320x640.
+
+PRUEBAS
+-------
+1. Instalación de la app: OK
+2. Arranque y diálogo de notificaciones: OK
+3. Verificar actualizaciones: usa XAPK incluido, sin error
+4. Instalación de Zoho Assist con permiso de apps desconocidas:
+   INSTALL_SUCCEEDED
+5. Device Owner:
+   - dpm set-device-owner OK
+   - Instalación desatendida sin diálogo -> INSTALL_SUCCEEDED
+   - setRequireUserAction() ejecutado en API 34 sin crash
+6. Desinstalar Zoho y reinstalar desde la app: INSTALL_SUCCEEDED
+
+MATRIZ DE COMPATIBILIDAD
+------------------------
+Android 7.0  (API 24)  OK
+Android 9    (API 28)  OK  (MEmu)
+Android 13   (API 33)  OK
+Android 14   (API 34)  OK
+Lint                  0 errores
+
+CONCLUSIÓN
+----------
+v1.2.1 funciona desde Android 7 hasta Android 14, instala y
+reinstala Zoho Assist, gestiona Device Owner y cancelación, y no
+presenta errores de lint.

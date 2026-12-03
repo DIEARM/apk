@@ -95,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        path = self.path.rstrip("/")
+        path = self.path.split("?", 1)[0].split("#", 1)[0].rstrip("/")
 
         if path == "/health":
             self._json({"status": "ok", "uptime": time.time() - START_TIME})
@@ -126,6 +126,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path.rstrip("/") != "/upload":
             self.send_error(404)
+            return
+
+        # SEGURIDAD: Verificar API KEY en el header
+        api_key = self.headers.get("X-API-Key")
+        if api_key != "DIEARM-SECRET-KEY-2026":  # Cambiar esto por una clave real
+            self._json({"error": "No autorizado. API Key invalida o ausente"}, 401)
             return
 
         content_type = self.headers.get("Content-Type", "")

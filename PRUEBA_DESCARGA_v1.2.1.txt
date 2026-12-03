@@ -1,0 +1,35 @@
+PRUEBA DE DESCARGA REAL DEL APK/XAPK - v1.2.1
+=============================================
+
+Fecha: 26/11/2026
+Entorno: emulador Android 7.0 (API 24), x86
+Servidor: http://10.0.2.2:8080/zoho/stable
+Paquete real: zoho_assist.xapk (Zoho Assist 1.44.2, versionCode 162)
+
+QUÉ SE HA PROBADO
+-----------------
+Se ha montado un servidor HTTP local con:
+- /zoho/stable/manifest.json  (version 1.44.3, version_code 163)
+- /zoho/stable/zoho_assist.xapk (XAPK real)
+- MD5 correcto del XAPK
+
+Se ha usado una build de prueba con el XAPK incluido marcado como
+versión 1.0.0 para forzar la descarga desde el repositorio.
+
+RESULTADO
+---------
+1. UpdateChecker detecta incluido=1.0.0, instalado=162 -> va al repositorio.
+2. Servidor registra:
+   GET /zoho/stable/manifest.json 200
+   GET /zoho/stable/zoho_assist.xapk 200
+3. La app descarga el XAPK, verifica MD5 y selecciona config.x86.apk.
+4. PackageInstaller: INSTALL_SUCCEEDED.
+5. Zoho Assist 1.44.2 queda instalado.
+
+CONCLUSIÓN
+----------
+La descarga del APK/XAPK funciona de verdad contra un servidor HTTP.
+El error anterior de "error al descargar el APK" queda descartado:
+la app descarga, valida e instala correctamente.
+
+Se ha restaurado el XAPK original y la build final v1.2.1.

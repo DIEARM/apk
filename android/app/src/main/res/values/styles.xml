@@ -17,35 +17,55 @@
         <item name="android:background">@drawable/card_bg</item>
         <item name="android:elevation">2dp</item>
         <item name="android:layout_marginBottom">12dp</item>
-        <item name="android:padding">16dp</item>
+        <item name="android:padding">18dp</item>
+    </style>
+
+    <style name="CardFlat">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:elevation">2dp</item>
+        <item name="android:padding">14dp</item>
     </style>
 
     <style name="ButtonPrimary" parent="android:Widget.Button">
         <item name="android:background">@drawable/btn_primary_bg</item>
         <item name="android:textColor">@color/text_on_primary</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:padding">14dp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:minHeight">52dp</item>
         <item name="android:layout_marginTop">8dp</item>
-        <item name="android:elevation">4dp</item>
+        <item name="android:elevation">2dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="ButtonOutline" parent="android:Widget.Material.Button.Borderless">
         <item name="android:background">@drawable/btn_outline_bg</item>
         <item name="android:textColor">@color/primary</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:padding">12dp</item>
-        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">13dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:drawablePadding">10dp</item>
     </style>
 
     <style name="SectionTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/primary</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:layout_marginBottom">10dp</item>
     </style>
 
     <style name="StatusRow">
@@ -53,7 +73,38 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/text_primary</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:drawablePadding">10dp</item>
+    </style>
+
+    <style name="MetricValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:layout_marginTop">6dp</item>
-        <item name="android:drawablePadding">8dp</item>
+    </style>
+
+    <style name="MetricLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+
+    <style name="Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
     </style>
 </resources>

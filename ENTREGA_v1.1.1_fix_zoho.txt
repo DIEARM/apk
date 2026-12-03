@@ -1,0 +1,59 @@
+Zoho TPV Manager v1.1.1 — Corrección de instalación de Zoho Assist
+=================================================================
+
+Archivo: zoho_tpv_manager_v1.1.1_fix_signed.apk
+Paquete: com.tpv.zoho.manager
+Versión: 1.1.1 (versionCode 111)
+Firma: v2 (apksigner)
+MD5: 7ad47857c039496d863e252036f0e9e8
+SHA-256: 0bfdcb23f2d8225706fad256c066bb2c6e9e4b490ae143b2dfa51e0e4e0aed3e
+
+Qué se ha corregido
+-------------------
+- El instalador ya no intenta instalar splits de arquitectura incompatibles.
+  Ahora elige el split ABI que corresponde al dispositivo usando
+  Build.SUPPORTED_ABIS (x86_64, x86, arm64_v8a, armeabi_v7a...).
+- El XAPK incluido en el APK contiene los splits x86 y x86_64, además de ARM.
+- La instalación desatendida funciona cuando la app es Device Owner.
+- NUEVO: botón REINSTALAR ZOHO ASSIST. Aparece cuando Zoho ya está instalado
+  y permite reparar/actualizar la instalación sin desinstalar Zoho TPV Manager.
+
+Verificación realizada en MEmu (x86_64, Android 9)
+-------------------------------------------------
+1. Instalación desde el XAPK incluido en la app:
+   - 37 APKs leídos del XAPK.
+   - Seleccionados 5: base + x86_64 + hdpi + es + en.
+   - Instalación desatendida correcta (PackageInstaller status=0).
+2. Instalación desde servidor HTTP local (ruta de descarga real):
+   - manifest.json descargado y MD5 verificado.
+   - XAPK descargado (14.470.826 bytes).
+   - Mismos 5 splits seleccionados e instalación correcta.
+3. Reinstalación desde el botón REINSTALAR ZOHO ASSIST:
+   - Mismos 5 splits.
+   - INSTALL_SUCCEEDED.
+   - Zoho Assist sigue en v1.44.2.
+4. Estado final de la app:
+   - "Instalado correctamente"
+   - Zoho Assist v1.44.2
+   - Paquete com.zoho.assist.agent
+   - "Servicio: device owner (instalación desatendida)"
+
+Importante si actualizas una instalación existente
+--------------------------------------------------
+Si el TPV ya tiene una versión anterior firmada con otra clave, Android no
+permite instalar encima (INSTALL_FAILED_UPDATE_INCOMPATIBLE). Hay que
+desinstalar la app anterior e instalar este APK. Al desinstalar se pierde la
+configuración local de la app.
+
+La app debe quedar como Device Owner para instalar Zoho Assist sin
+confirmación manual. Si al reinstalar deja de ser Device Owner, vuelve a
+provisionarla con tu herramienta MDM/adb:
+
+  adb shell dpm set-device-owner com.tpv.zoho.manager/com.tpv.zoho.manager.receiver.DeviceAdminReceiver
+
+Archivos actualizados
+---------------------
+- releases/zoho_tpv_manager.apk
+- releases/zoho_tpv_manager.md5
+- zoho_tpv_manager.apk (raíz del proyecto)
+- Desktop/Zoho_TPV_APK/zoho_tpv_manager_v1.1.1_fix_signed.apk

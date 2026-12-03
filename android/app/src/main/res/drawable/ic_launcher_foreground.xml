@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- pantalla -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M35,36 L73,36 A5,5 0 0 1 78,41 L78,61 A5,5 0 0 1 73,66 L35,66 A5,5 0 0 1 30,61 L30,41 A5,5 0 0 1 35,36 Z" />
+    <!-- pie -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50,66 L58,66 L58,73 L50,73 Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M45,72 L63,72 A3,3 0 0 1 66,75 L66,78 L42,78 L42,75 A3,3 0 0 1 45,72 Z" />
+    <!-- prompt -->
+    <path android:strokeColor="#FF0D47A1" android:strokeWidth="4"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M37,44 L44,51 L37,58" />
+    <path android:fillColor="#FF0D47A1" android:pathData="M49,54 L61,54 L61,58 L49,58 Z" />
+    <!-- punto online -->
+    <path android:fillColor="#FF2EE68A"
+        android:pathData="M65.5,44 A4.5,4.5 0 1 1 74.5,44 A4.5,4.5 0 1 1 65.5,44 Z" />
+</vector>

@@ -1,63 +1,63 @@
 @echo off
-REM ============================================================================
-REM  Zoho TPV Manager - Script de Compilacion
-REM  Genera el APK firmado listo para deployment
-REM  Requiere: JDK 17+, Android SDK configurado en ANDROID_HOME
-REM ============================================================================
+setlocal
+cd /d %~dp0
+
+set ANDROID_HOME=C:\\Android\\Sdk
+set BT=%ANDROID_HOME%\\build-tools\\34.0.0
+set PLATFORM=%ANDROID_HOME%\\platforms\\android-34\\android.jar
+set OUT=build\manual
+set SRC=app\src\main\java
+set RES=app\src\main\res
+set MANIFEST=app\src\main\AndroidManifest.xml
+
 echo ============================================================
-echo   Zoho TPV Manager - Build Script v1.0.0
+echo   Zoho TPV Manager - Build manual (aapt2 + javac + d8)
 echo ============================================================
+
+if exist %OUT% rmdir /s /q %OUT%
+mkdir %OUT%\classes
+
+echo [1/6] aapt2 compile recursos...
+%BT%\aapt2.exe compile --dir %RES% -o %OUT%\res.zip
+if errorlevel 1 goto err
+
+echo [2/6] aapt2 link...
+%BT%\aapt2.exe link -o %OUT%\base.apk -I %PLATFORM% --manifest %MANIFEST% --min-sdk-version 24 --target-sdk-version 34 --version-code 111 --version-name 1.1.1 -A app\src\main\assets %OUT%\res.zip
+if errorlevel 1 goto err
+
+echo [3/6] javac...
+dir /s /b %SRC%\*.java > %OUT%\sources.txt
+javac -d %OUT%\classes -cp %PLATFORM% -source 1.8 -target 1.8 -encoding UTF-8 -nowarn @%OUT%\sources.txt
+if errorlevel 1 goto err
+
+echo [4/6] d8 (dex)...
+dir /s /b %OUT%\classes\*.class > %OUT%\classes.txt
+call %BT%\d8.bat --lib %PLATFORM% --min-api 24 --output %OUT% @%OUT%\classes.txt
+if errorlevel 1 goto err
+
+echo [5/6] empaquetar dex + zipalign...
+copy /y %OUT%\base.apk %OUT%\unsigned.apk >nul
+pushd %OUT%
+jar uf unsigned.apk classes.dex
+popd
+if errorlevel 1 goto err
+%BT%\zipalign.exe -f -p 4 %OUT%\unsigned.apk %OUT%\aligned.apk
+if errorlevel 1 goto err
+
+echo [6/6] keystore + firma...
+if not exist app\zoho_tpv.keystore (
+    keytool -genkeypair -v -keystore app\zoho_tpv.keystore -alias zoho_tpv -keyalg RSA -keysize 2048 -validity 10000 -storepass tpv2026! -keypass tpv2026! -dname CN=TPV,OU=IT,O=SIE,L=Figueres,ST=Girona,C=ES
+    if errorlevel 1 goto err
+)
+call %BT%\apksigner.bat sign --ks app\zoho_tpv.keystore --ks-pass pass:tpv2026! --ks-key-alias zoho_tpv --v1-signing-enabled true --v2-signing-enabled true --out %OUT%\zoho_tpv_manager_signed.apk %OUT%\aligned.apk
+if errorlevel 1 goto err
+
 echo.
+echo BUILD_OK
+echo APK=%OUT%\zoho_tpv_manager_signed.apk
+exit /b 0
 
-:: Verificar Java
-java -version >nul 2>&1
-if errorlevel 1 (
-    echo [ERROR] Java no encontrado. Instale JDK 17+.
-    echo https://adoptium.net/download/
-    exit /b 1
-)
-
-:: Verificar Android SDK
-if "%ANDROID_HOME%"=="" (
-    if exist "%LOCALAPPDATA%\Android\Sdk" (
-        set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
-    ) else (
-        echo [ERROR] ANDROID_HOME no configurado.
-        echo Configure ANDROID_HOME o instale Android Studio.
-        exit /b 1
-    )
-)
-echo [OK] ANDROID_HOME=%ANDROID_HOME%
-
-:: Generar keystore si no existe
-if not exist "app\zoho_tpv.keystore" (
-    echo [INFO] Generando keystore de firma...
-    keytool -genkey -v -keystore app\zoho_tpv.keystore -alias zoho_tpv -keyalg RSA -keysize 2048 -validity 10000 -storepass tpv2026! -keypass tpv2026! -dname "CN=TPV Enterprise, OU=IT, O=EmpresaTPV, L=Madrid, ST=Madrid, C=ES" 2>nul
-    echo [OK] Keystore generado.
-)
-
-:: Limpiar
-echo [INFO] Limpiando builds anteriores...
-call gradlew clean 2>nul
-
-:: Compilar
-echo [INFO] Compilando APK release...
-call gradlew assembleRelease
-
-if errorlevel 1 (
-    echo [ERROR] Fallo la compilacion.
-    exit /b 1
-)
-
-set APK=app\build\outputs\apk\release\app-release.apk
-if exist "%APK%" (
-    echo ============================================================
-    echo   COMPILACION EXITOSA
-    echo   APK: %CD%\%APK%
-    echo ============================================================
-    certutil -hashfile "%APK%" MD5 | findstr /v ":" > app\build\outputs\apk\release\checksum.md5
-) else (
-    echo [ERROR] APK no encontrado.
-    exit /b 1
-)
-pause
+:err
+echo.
+echo BUILD_FAILED
+exit /b 1

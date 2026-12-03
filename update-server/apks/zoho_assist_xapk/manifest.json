@@ -1,1 +1,199 @@
-{"xapk_version":2,"package_name":"com.zoho.assist.agent","name":"Zoho Assist - Customer","version_code":"162","version_name":"1.44.2","min_sdk_version":"22","target_sdk_version":"35","permissions":["android.permission.ACCESS_NOTIFICATION_POLICY","android.permission.USE_FULL_SCREEN_INTENT","android.permission.INTERNET","android.permission.WAKE_LOCK","android.permission.POST_NOTIFICATIONS","android.permission.ACCESS_NETWORK_STATE","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.READ_PRIVILEGED_PHONE_STATE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.INTERNET","android.permission.WRITE_SETTINGS","com.zoho.assist.agent.permission.START_ACTIVITY","android.permission.READ_PHONE_STATE","android.permission.READ_EXTERNAL_STORAGE","android.permission.SYSTEM_ALERT_WINDOW","android.permission.ACCESS_NETWORK_STATE","android.permission.MODIFY_PHONE_STATE","android.permission.INJECT_EVENTS","android.permission.sec.MDM_REMOTE_CONTROL","com.samsung.android.knox.permission.KNOX_HW_CONTROL","com.samsung.android.knox.permission.KNOX_REMOTE_CONTROL","com.samsung.android.knox.remotecontrol","com.samsung.android.knox.permission.KNOX_ENTERPRISE_DEVICE_ADMIN","com.sonymobile.permission.ENTERPRISE_API","android.permission.POST_NOTIFICATIONS","android.permission.PROJECT_MEDIA","android.permission.FOREGROUND_SERVICE","android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION","android.permission.CAPTURE_VIDEO_OUTPUT","android.permission.FOREGROUND_SERVICE_DATA_SYNC","android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING","android.permission.FOREGROUND_SERVICE_SPECIAL_USE","com.zoho.assist.protection.CONTENT_PROVIDER","com.zoho.assist.agent.protection.CONTENT_PROVIDER","android.permission.PACKAGE_USAGE_STATS","android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS","android.permission.SCHEDULE_EXACT_ALARM","android.permission.ACCESS_WIFI_STATE","com.google.android.c2dm.permission.RECEIVE","com.zoho.assist.agent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION","com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"],"split_configs":["config.de","config.hi","config.ko","config.pt","config.ar","config.armeabi_v7a","config.fr","config.it","config.ja","config.ru","config.tr","config.en","config.es","config.my","config.vi","config.th","config.zh","config.in","config.mdpi"],"total_size":27550493,"icon":"icon.png","split_apks":[{"file":"com.zoho.assist.agent.apk","id":"base"},{"file":"config.de.apk","id":"config.de"},{"file":"config.hi.apk","id":"config.hi"},{"file":"config.ko.apk","id":"config.ko"},{"file":"config.pt.apk","id":"config.pt"},{"file":"config.ar.apk","id":"config.ar"},{"file":"config.armeabi_v7a.apk","id":"config.armeabi_v7a"},{"file":"config.fr.apk","id":"config.fr"},{"file":"config.it.apk","id":"config.it"},{"file":"config.ja.apk","id":"config.ja"},{"file":"config.ru.apk","id":"config.ru"},{"file":"config.tr.apk","id":"config.tr"},{"file":"config.en.apk","id":"config.en"},{"file":"config.es.apk","id":"config.es"},{"file":"config.my.apk","id":"config.my"},{"file":"config.vi.apk","id":"config.vi"},{"file":"config.th.apk","id":"config.th"},{"file":"config.zh.apk","id":"config.zh"},{"file":"config.in.apk","id":"config.in"},{"file":"config.mdpi.apk","id":"config.mdpi"}]}
+{
+  "xapk_version": 2,
+  "package_name": "com.zoho.assist.agent",
+  "name": "Zoho Assist - Customer",
+  "version_code": "162",
+  "version_name": "1.44.2",
+  "min_sdk_version": "22",
+  "target_sdk_version": "35",
+  "split_configs": [
+    "config.ar",
+    "config.arm64_v8a",
+    "config.armeabi_v7a",
+    "config.de",
+    "config.en",
+    "config.es",
+    "config.et",
+    "config.fi",
+    "config.fr",
+    "config.hdpi",
+    "config.hi",
+    "config.hu",
+    "config.in",
+    "config.it",
+    "config.ja",
+    "config.ko",
+    "config.ldpi",
+    "config.mdpi",
+    "config.ms",
+    "config.my",
+    "config.nl",
+    "config.pl",
+    "config.pt",
+    "config.ru",
+    "config.sv",
+    "config.th",
+    "config.tr",
+    "config.tvdpi",
+    "config.uk",
+    "config.vi",
+    "config.x86_64",
+    "config.x86",
+    "config.xhdpi",
+    "config.xxhdpi",
+    "config.xxxhdpi",
+    "config.zh"
+  ],
+  "total_size": 28668718.0,
+  "icon": "icon.png",
+  "split_apks": [
+    {
+      "id": "base",
+      "file": "com.zoho.assist.agent.apk"
+    },
+    {
+      "id": "config.ar",
+      "file": "config.ar.apk"
+    },
+    {
+      "id": "config.arm64_v8a",
+      "file": "config.arm64_v8a.apk"
+    },
+    {
+      "id": "config.armeabi_v7a",
+      "file": "config.armeabi_v7a.apk"
+    },
+    {
+      "id": "config.de",
+      "file": "config.de.apk"
+    },
+    {
+      "id": "config.en",
+      "file": "config.en.apk"
+    },
+    {
+      "id": "config.es",
+      "file": "config.es.apk"
+    },
+    {
+      "id": "config.et",
+      "file": "config.et.apk"
+    },
+    {
+      "id": "config.fi",
+      "file": "config.fi.apk"
+    },
+    {
+      "id": "config.fr",
+      "file": "config.fr.apk"
+    },
+    {
+      "id": "config.hdpi",
+      "file": "config.hdpi.apk"
+    },
+    {
+      "id": "config.hi",
+      "file": "config.hi.apk"
+    },
+    {
+      "id": "config.hu",
+      "file": "config.hu.apk"
+    },
+    {
+      "id": "config.in",
+      "file": "config.in.apk"
+    },
+    {
+      "id": "config.it",
+      "file": "config.it.apk"
+    },
+    {
+      "id": "config.ja",
+      "file": "config.ja.apk"
+    },
+    {
+      "id": "config.ko",
+      "file": "config.ko.apk"
+    },
+    {
+      "id": "config.ldpi",
+      "file": "config.ldpi.apk"
+    },
+    {
+      "id": "config.mdpi",
+      "file": "config.mdpi.apk"
+    },
+    {
+      "id": "config.ms",
+      "file": "config.ms.apk"
+    },
+    {
+      "id": "config.my",
+      "file": "config.my.apk"
+    },
+    {
+      "id": "config.nl",
+      "file": "config.nl.apk"
+    },
+    {
+      "id": "config.pl",
+      "file": "config.pl.apk"
+    },
+    {
+      "id": "config.pt",
+      "file": "config.pt.apk"
+    },
+    {
+      "id": "config.ru",
+      "file": "config.ru.apk"
+    },
+    {
+      "id": "config.sv",
+      "file": "config.sv.apk"
+    },
+    {
+      "id": "config.th",
+      "file": "config.th.apk"
+    },
+    {
+      "id": "config.tr",
+      "file": "config.tr.apk"
+    },
+    {
+      "id": "config.tvdpi",
+      "file": "config.tvdpi.apk"
+    },
+    {
+      "id": "config.uk",
+      "file": "config.uk.apk"
+    },
+    {
+      "id": "config.vi",
+      "file": "config.vi.apk"
+    },
+    {
+      "id": "config.x86_64",
+      "file": "config.x86_64.apk"
+    },
+    {
+      "id": "config.x86",
+      "file": "config.x86.apk"
+    },
+    {
+      "id": "config.xhdpi",
+      "file": "config.xhdpi.apk"
+    },
+    {
+      "id": "config.xxhdpi",
+      "file": "config.xxhdpi.apk"
+    },
+    {
+      "id": "config.xxxhdpi",
+      "file": "config.xxxhdpi.apk"
+    },
+    {
+      "id": "config.zh",
+      "file": "config.zh.apk"
+    }
+  ]
+}

@@ -100,7 +100,7 @@ echo   - aapt2 link...
 :: Java sources
 echo   - javac...
 dir /s /b "%SRC%\*.java" > "%OUT%\sources.txt"
-javac -d "%CLASSES%" -cp "%PLATFORM%" -source 1.8 -target 1.8 @"%OUT%\sources.txt"
+javac -encoding UTF-8 -d "%CLASSES%" -cp "%PLATFORM%" -source 1.8 -target 1.8 @"%OUT%\sources.txt"
 if errorlevel 1 (
     echo [ERROR] Fallo compilacion Java
     type "%OUT%\sources.txt"

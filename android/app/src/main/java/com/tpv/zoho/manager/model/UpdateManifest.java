@@ -46,6 +46,19 @@ public class UpdateManifest {
         );
     }
 
+    public static UpdateManifest bundled(String version, int versionCode, long fileSize) {
+        return new UpdateManifest(
+            version,
+            versionCode,
+            "",
+            "",
+            "",
+            22,
+            fileSize,
+            "Paquete incluido en la aplicación"
+        );
+    }
+
     public boolean hasDownload() {
         return getPackageUrl().trim().length() > 0;
     }

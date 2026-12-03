@@ -1,0 +1,59 @@
+PRUEBA REAL EN ANDROID 7.0 (API 24)
+====================================
+
+Fecha: 26/11/2026
+Entorno: emulador Android 7.0 x86 (API 24), 320x640, density 160
+APK probado: zoho_tpv_manager_v1.1.9.apk
+Versión app: 1.1.9 (versionCode 119)
+minSdk: 24 / targetSdk: 34
+Firma: v1 (JAR) + v2 (APK Signature Scheme v2)
+
+RESULTADOS
+----------
+1. Instalación de la app en Android 7.0: OK
+2. Arranque de MainActivity: OK
+3. Instalación inicial de Zoho Assist desde la app: OK
+   - PackageInstaller status=0 detail=INSTALL_SUCCEEDED
+   - Zoho Assist 1.44.2 instalado
+   - Split seleccionado: config.x86.apk (correcto para x86)
+4. Reinstalación de Zoho Assist desde la app: OK
+   - PackageInstaller status=0 detail=INSTALL_SUCCEEDED
+5. Verificar actualizaciones sin servidor:
+   - UpdateChecker: incluido=1.44.2 instalado=162 usable=true
+   - "Zoho Assist actualizado; no se contacta con el repositorio"
+   - Sin error de descarga
+6. Panel de control completo: abre sin crash
+7. Diagnóstico rápido: abre sin crash
+   - Red OK
+   - Zoho Assist 1.44.2 OK
+8. Abrir Zoho Assist desde la app: OK
+   - Activity: com.zoho.assist.agent/.home.OnBoardActivity
+9. Accesibilidad: abre Settings$AccessibilitySettingsActivity sin crash
+10. Device Admin: abre DeviceAdminAdd sin crash
+11. Rotación de pantalla: sin crash
+12. Borrado de datos de la app + primer arranque: OK
+    - Lee el XAPK incluido desde assets
+    - UpdateChecker: incluido=1.44.2 instalado=162 usable=true
+    - Sin error de descarga
+13. 3 ciclos de reinstalación seguidos: OK
+    - Los 3: PackageInstaller status=0 INSTALL_SUCCEEDED
+14. BootReceiver: OK
+    - BOOT_COMPLETED recibido. Zoho instalado=true deviceOwner=false
+
+FALLOS ENCONTRADOS Y CORREGIDOS
+-------------------------------
+A. NoSuchMethodError en Android 7:
+   PackageInstaller.SessionParams.setInstallReason(int) no existe en API 24.
+   Solución: llamar solo en API 26+.
+
+B. Split de arquitectura incorrecto:
+   En x86 se seleccionaba config.x86_64.apk porque el match usaba contains().
+   Solución: match exacto "config.<abi>.apk".
+   Ahora en x86 selecciona config.x86.apk.
+
+CONCLUSIÓN
+----------
+La app v1.1.9 instala y funciona en Android 7.0 real (emulador),
+instala/reinstala Zoho Assist correctamente (incluidos 3 ciclos
+seguidos), abre Zoho, accesibilidad, Device Admin, panel y
+diagnóstico sin crashes, y ya no muestra el error de descarga del APK.

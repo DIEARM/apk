@@ -5,173 +5,192 @@
     android:orientation="vertical"
     android:background="@color/background">
 
-    <!-- Header -->
+    <!-- ═══ CABECERA ═══ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:background="@drawable/gradient_header"
-        android:padding="24dp"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="22dp"
         android:elevation="6dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="📊 Panel de Control"
-            android:textColor="@color/text_on_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:padding="4dp"
+            android:background="@drawable/logo_badge_bg"
+            android:src="@drawable/sie_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/sie_name" />
 
-        <TextView
-            android:id="@+id/tv_dashboard_device"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="--"
-            android:textColor="#CCFFFFFF"
-            android:textSize="13sp"
-            android:layout_marginTop="4dp" />
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/dashboard_title"
+                android:textColor="@color/text_on_primary"
+                android:textSize="19sp" android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_dashboard_device"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="--"
+                android:textColor="#CCFFFFFF" android:textSize="12sp"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp"
-        android:clipToPadding="false">
+        android:clipToPadding="false"
+        android:scrollbarStyle="outsideOverlay">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ═══ MÉTRICAS RÁPIDAS ═══ -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="12dp">
-
-                <!-- Batería -->
+                android:layout_marginBottom="6dp">
                 <LinearLayout
-                    style="@style/CardContainer"
+                    style="@style/CardFlat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:gravity="center"
+                    android:gravity="center_horizontal"
                     android:layout_marginEnd="6dp">
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="🔋"
-                        android:textSize="28sp" />
+                    <ImageView
+                        android:layout_width="38dp" android:layout_height="38dp"
+                        android:padding="9dp"
+                        android:background="@drawable/circle_badge_bg"
+                        android:src="@drawable/ic_battery"
+                        android:contentDescription="@null" />
                     <TextView android:id="@+id/tv_metric_battery"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="--%" android:textSize="20sp" android:textStyle="bold"
-                        android:layout_marginTop="4dp" />
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Batería"
-                        android:textSize="11sp" android:textColor="@color/text_secondary" />
+                        style="@style/MetricValue"
+                        android:text="--" />
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/label_battery" />
                 </LinearLayout>
 
-                <!-- Almacenamiento -->
                 <LinearLayout
-                    style="@style/CardContainer"
+                    style="@style/CardFlat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:gravity="center"
+                    android:gravity="center_horizontal"
                     android:layout_marginStart="6dp">
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="💾"
-                        android:textSize="28sp" />
+                    <ImageView
+                        android:layout_width="38dp" android:layout_height="38dp"
+                        android:padding="9dp"
+                        android:background="@drawable/circle_badge_bg"
+                        android:src="@drawable/ic_storage"
+                        android:contentDescription="@null" />
                     <TextView android:id="@+id/tv_metric_storage"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="--" android:textSize="16sp" android:textStyle="bold"
-                        android:layout_marginTop="4dp" />
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Libre"
-                        android:textSize="11sp" android:textColor="@color/text_secondary" />
+                        style="@style/MetricValue"
+                        android:text="--" />
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/label_storage" />
                 </LinearLayout>
+
             </LinearLayout>
 
-            <!-- RAM y CPU -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="12dp">
-
+                android:layout_marginBottom="6dp">
                 <LinearLayout
-                    style="@style/CardContainer"
+                    style="@style/CardFlat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:gravity="center"
+                    android:gravity="center_horizontal"
                     android:layout_marginEnd="6dp">
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="🧠"
-                        android:textSize="28sp" />
+                    <ImageView
+                        android:layout_width="38dp" android:layout_height="38dp"
+                        android:padding="9dp"
+                        android:background="@drawable/circle_badge_bg"
+                        android:src="@drawable/ic_memory"
+                        android:contentDescription="@null" />
                     <TextView android:id="@+id/tv_metric_ram"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="--" android:textSize="16sp" android:textStyle="bold"
-                        android:layout_marginTop="4dp" />
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="RAM libre"
-                        android:textSize="11sp" android:textColor="@color/text_secondary" />
+                        style="@style/MetricValue"
+                        android:text="--" />
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/label_ram" />
                 </LinearLayout>
 
                 <LinearLayout
-                    style="@style/CardContainer"
+                    style="@style/CardFlat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:gravity="center"
+                    android:gravity="center_horizontal"
                     android:layout_marginStart="6dp">
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="⏱"
-                        android:textSize="28sp" />
+                    <ImageView
+                        android:layout_width="38dp" android:layout_height="38dp"
+                        android:padding="9dp"
+                        android:background="@drawable/circle_badge_bg"
+                        android:src="@drawable/ic_clock"
+                        android:contentDescription="@null" />
                     <TextView android:id="@+id/tv_metric_uptime"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="--" android:textSize="14sp" android:textStyle="bold"
-                        android:layout_marginTop="4dp" />
-                    <TextView android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Uptime"
-                        android:textSize="11sp" android:textColor="@color/text_secondary" />
+                        style="@style/MetricValue"
+                        android:text="--" />
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/label_uptime" />
                 </LinearLayout>
+
             </LinearLayout>
 
-            <!-- ═══ ESTADO DETALLADO ═══ -->
-            <LinearLayout
-                style="@style/CardContainer"
-                android:orientation="vertical">
-
-                <TextView style="@style/SectionTitle"
-                    android:text="ESTADO DEL SISTEMA" />
-
-                <View android:layout_width="match_parent" android:layout_height="1dp"
-                    android:background="@color/divider" android:layout_marginBottom="8dp" />
+            <!-- DETALLE -->
+            <LinearLayout style="@style/CardContainer" android:orientation="vertical">
+                <TextView style="@style/SectionTitle" android:text="@string/card_detail" />
 
                 <TextView android:id="@+id/tv_detail_model"
-                    style="@style/StatusRow" android:text="Modelo: --" />
+                    style="@style/StatusRow" android:text="@string/label_device_model" />
                 <TextView android:id="@+id/tv_detail_android"
-                    style="@style/StatusRow" android:text="Android: --" />
+                    style="@style/StatusRow" android:text="@string/label_android_version" />
                 <TextView android:id="@+id/tv_detail_sdk"
-                    style="@style/StatusRow" android:text="SDK: --" />
+                    style="@style/StatusRow" android:text="@string/label_sdk" />
                 <TextView android:id="@+id/tv_detail_zoho"
-                    style="@style/StatusRow" android:text="Zoho Assist: --" />
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_check"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_zoho_version" />
                 <TextView android:id="@+id/tv_detail_network"
-                    style="@style/StatusRow" android:text="Red: --" />
+                    style="@style/StatusRow"
+                    android:drawableStart="@drawable/ic_wifi"
+                    android:drawableTint="@color/text_secondary"
+                    android:text="@string/label_connection" />
             </LinearLayout>
 
-            <!-- ═══ ACCIONES ═══ -->
             <Button
                 android:id="@+id/btn_back"
                 style="@style/ButtonOutline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="←  Volver al Inicio" />
-
+                android:drawableStart="@drawable/ic_back"
+                android:drawableTint="@color/primary"
+                android:text="@string/btn_back" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

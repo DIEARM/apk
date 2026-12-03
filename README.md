@@ -123,9 +123,21 @@ Requiere: JDK 17 + Android SDK (build-tools 34.0.0, platform 34)
 
 ## Instalación rápida en TPV
 
-1. Instala `zoho_tpv_manager.apk` en el TPV
-2. Coloca `zoho_assist.apk` en la carpeta Descargas
-3. Abre la app y pulsa "Instalar Zoho Assist"
+**Descarga pública (no depende de tu PC):**
+
+```
+https://github.com/DIEARM/apk/releases/download/v1.1.1/zoho_tpv_manager_v1.1.1_signed.apk
+```
+
+1. Descarga el APK desde GitHub Releases (o cópialo por USB).
+2. Instálalo en el TPV: `adb install -r ...`.
+3. Abre la app y pulsa **INSTALAR ZOHO ASSIST**.
+4. La app prepara e instala Zoho Assist desde el paquete incluido en el APK.
+
+Guía completa para clientes: [DESPLIEGUE_CLIENTE.md](DESPLIEGUE_CLIENTE.md).
+
+> El APK de entrega incluye Zoho Assist. El cliente no necesita configurar
+> servidor ni descargar nada aparte. El servidor de actualizaciones es opcional.
 
 ---
 

@@ -6,12 +6,13 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.webkit.MimeTypeMap;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 
 /**
  * ContentProvider propio para compartir archivos APK sin FileProvider de AndroidX.
- * Alternativa ligera a androidx.core.content.FileProvider.
+ * Solo permite leer archivos dentro del almacenamiento privado de la app.
  */
 public class ApkFileProvider extends ContentProvider {
 
@@ -27,24 +28,45 @@ public class ApkFileProvider extends ContentProvider {
         String path = uri.getPath();
         if (path == null) throw new FileNotFoundException("URI sin path: " + uri);
 
-        // El path viene como /nombre_autoridad/ruta_real
-        // Extraemos la ruta real después del authority
         String authority = getContext().getPackageName() + AUTHORITY_SUFFIX;
         int idx = path.indexOf(authority);
         if (idx >= 0) {
             path = path.substring(idx + authority.length());
         }
 
-        File file = new File(path);
-        if (!file.exists()) {
+        File file = safeFile(new File(path));
+        if (!file.isFile()) {
             throw new FileNotFoundException("Archivo no encontrado: " + path);
         }
-
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+    }
+
+    /** Evita que este provider pueda leer archivos fuera de la app. */
+    private File safeFile(File requested) throws FileNotFoundException {
+        try {
+            String requestedPath = requested.getCanonicalPath();
+            String[] roots = {
+                getContext().getExternalFilesDir(null).getCanonicalPath(),
+                getContext().getFilesDir().getCanonicalPath()
+            };
+            for (String root : roots) {
+                if (requestedPath.equals(root)
+                    || requestedPath.startsWith(root + File.separator)) {
+                    return requested;
+                }
+            }
+        } catch (Exception e) {
+            throw new FileNotFoundException("Ruta no permitida");
+        }
+        throw new FileNotFoundException("Ruta fuera del almacenamiento de la app");
     }
 
     @Override
     public String getType(Uri uri) {
+        String path = uri.getPath();
+        if (path != null && path.toLowerCase().endsWith(".apk")) {
+            return "application/vnd.android.package-archive";
+        }
         String ext = MimeTypeMap.getFileExtensionFromUrl(uri.toString());
         String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
         return mime != null ? mime : "application/octet-stream";
@@ -55,9 +77,6 @@ public class ApkFileProvider extends ContentProvider {
     @Override public int delete(Uri u, String s, String[] a) { return 0; }
     @Override public int update(Uri u, ContentValues v, String s, String[] a) { return 0; }
 
-    /**
-     * Construye un content:// URI para un archivo.
-     */
     public static Uri getUriForFile(android.content.Context ctx, File file) {
         String authority = ctx.getPackageName() + AUTHORITY_SUFFIX;
         return new Uri.Builder()

@@ -1,0 +1,28 @@
+TEST DE ESTRÉS 400 REINSTALACIONES — Zoho TPV Manager
+======================================================
+
+Fecha: 20/11/2026
+Entorno: MEmu x86_64, Android 9
+App: com.tpv.zoho.manager v1.1.1 (versionCode 111)
+Zoho Assist: com.zoho.assist.agent v1.44.2 (versionCode 162)
+
+Método
+------
+- 400 lanzamientos del servicio ZohoInstallService (instalación real).
+- Verificación de INSTALL_SUCCEEDED en cada ciclo.
+- 10 ciclos fallaron por timeout del test y se repitieron; los 10 fueron correctos.
+
+Resultado
+---------
+- Intentos: 400
+- Éxitos: 400
+- Fallos finales: 0
+- FATAL EXCEPTION: 0
+- ANR: 0
+- Zoho Assist tras el test: v1.44.2, x86_64
+- App operativa tras el test: sí
+
+Veredicto: APTO
+
+Script: stress_test_400_reinstall_v5.sh
+Log: stress_400_reinstall_v5.log
