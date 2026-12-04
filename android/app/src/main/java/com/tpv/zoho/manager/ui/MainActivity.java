@@ -645,6 +645,8 @@ public class MainActivity extends Activity {
         boolean admin = isAdminActive();
         boolean owner = isDeviceOwner();
         boolean online = isOnline();
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        boolean batteryExempt = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
 
         sb.append(ok(online)).append(" Red\n");
         sb.append(ok(zoho)).append(" Zoho Assist").append(zoho ? " " + zohoVer : "").append("\n");
@@ -652,17 +654,13 @@ public class MainActivity extends Activity {
         sb.append(ok(admin)).append(" Device Admin\n");
         sb.append(ok(owner)).append(" Device Owner\n");
 
-        try {
-            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            sb.append(ok(pm != null && pm.isIgnoringBatteryOptimizations(getPackageName())))
-              .append(" Sin optimización de batería\n");
-        } catch (Exception ignored) { }
+        sb.append(ok(batteryExempt)).append(" Sin optimización de batería\n");
 
         int pending = (online ? 0 : 1) + (zoho ? 0 : 1) + (access ? 0 : 1)
-            + (admin ? 0 : 1) + (owner ? 0 : 1);
+            + (admin ? 0 : 1) + (owner ? 0 : 1) + (batteryExempt ? 0 : 1);
 
         new AlertDialog.Builder(this)
-            .setTitle("Diagnóstico (" + (5 - pending) + "/5)")
+            .setTitle("Diagnóstico (" + (6 - pending) + "/6)")
             .setMessage(sb.toString().trim())
             .setPositiveButton("Cerrar", null)
             .show();
