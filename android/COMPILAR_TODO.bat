@@ -64,10 +64,11 @@ popd
 "%BT%\zipalign.exe" -p 4 "%PROJ%build\tmp\with-dex.apk" "%PROJ%build\tmp\aligned.apk" 2>nul
 
 :: Sign
-if not exist "%PROJ%app\zoho_tpv.keystore" (
-    keytool -genkey -v -keystore "%PROJ%app\zoho_tpv.keystore" -alias zoho_tpv -keyalg RSA -keysize 2048 -validity 10000 -storepass tpv2026! -keypass tpv2026! -dname "CN=TPV, OU=IT, O=Empresa, L=Madrid, ST=Madrid, C=ES" 2>nul
-)
-"%BT%\apksigner.bat" sign --ks "%PROJ%app\zoho_tpv.keystore" --ks-pass pass:tpv2026! --ks-key-alias zoho_tpv --out "%PROJ%..\releases\zoho_tpv_manager.apk" "%PROJ%build\tmp\aligned.apk" 2>nul
+if "%ANDROID_KEYSTORE%"=="" (echo Define las variables de firma ANDROID_*.& exit /b 1)
+if "%ANDROID_STORE_PASSWORD%"=="" (echo Falta ANDROID_STORE_PASSWORD.& exit /b 1)
+if "%ANDROID_KEY_ALIAS%"=="" (echo Falta ANDROID_KEY_ALIAS.& exit /b 1)
+if "%ANDROID_KEY_PASSWORD%"=="" (echo Falta ANDROID_KEY_PASSWORD.& exit /b 1)
+"%BT%\apksigner.bat" sign --ks "%ANDROID_KEYSTORE%" --ks-pass env:ANDROID_STORE_PASSWORD --ks-key-alias "%ANDROID_KEY_ALIAS%" --key-pass env:ANDROID_KEY_PASSWORD --out "%PROJ%..\releases\zoho_tpv_manager.apk" "%PROJ%build\tmp\aligned.apk" 2>nul
 
 echo.
 if exist "%PROJ%..\releases\zoho_tpv_manager.apk" (

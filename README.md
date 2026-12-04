@@ -64,7 +64,7 @@ zoho-tpv-manager/
 └─────────────────┘
 ```
 
-1. **Subir APK** al servidor: `curl -F "apk=@zoho_assist.apk" http://server:8080/upload`
+1. **Subir APK** al servidor: `curl -H "X-API-Key: $UPLOAD_API_KEY" -F "apk=@zoho_assist.xapk" https://updates.empresa.com/upload`
 2. **Desplegar en TPV**: `./deployment/install_zoho.sh`
 3. **Verificar**: `./deployment/zoho_verify.sh`
 4. **Actualizar automáticamente**: el `auto_updater.sh` consulta `/manifest.json` cada 6h
@@ -80,11 +80,11 @@ cd update-server
 
 # Opción A: Python directo
 python server.py
-# → http://localhost:8080
+# → http://localhost:8080 (solo desarrollo local)
 
 # Opción B: Docker
 docker compose up -d
-# → http://localhost:8080
+# → http://localhost:8080 (solo desarrollo local)
 ```
 
 ### Endpoints
@@ -100,13 +100,13 @@ docker compose up -d
 
 ```bash
 # Linux/macOS
-curl -F "apk=@zoho_assist.apk" http://localhost:8080/upload
+curl -H "X-API-Key: $UPLOAD_API_KEY" -F "apk=@zoho_assist.xapk" http://localhost:8080/upload
 
 # Windows PowerShell
 Invoke-RestMethod -Uri http://localhost:8080/upload -Method Post -Form @{apk=Get-Item zoho_assist.apk}
 ```
 
-El servidor guarda el APK en `apks/`, calcula el MD5, y regenera `manifest.json`.
+El servidor valida el archivo, lo guarda de forma atómica y publica su SHA-256. Para Docker, copia `update-server/.env.example` a `update-server/.env`, configura una clave aleatoria y los metadatos de versión, y ejecuta Compose desde `update-server/`. No expongas el puerto de desarrollo directamente a Internet: usa un proxy con TLS.
 
 ---
 
@@ -117,7 +117,7 @@ cd android
 compilar_apk.bat
 ```
 
-Requiere: JDK 17 + Android SDK (build-tools 34.0.0, platform 34)
+Requiere: JDK 17 + Android SDK (build-tools 34.0.0, platform 34) y las variables de entorno de firma documentadas en `android/keystore.properties.example`.
 
 ---
 

@@ -26,3 +26,6 @@ android-*/
 # Temp
 *.tmp
 *.log
+.env
+*.env
+android/keystore.properties

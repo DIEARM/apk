@@ -10,7 +10,7 @@ setlocal enabledelayedexpansion
 set "CONFIG_FILE=zoho_tpv_config.json"
 set "APK_URL=https://repo-empresarial.example.com/zoho/assist/latest.apk"
 set "APK_LOCAL=%~dp0zoho_assist.apk"
-set "MD5_EXPECTED="
+set "SHA256_EXPECTED="
 set "ADB=adb"
 set "LOG_FILE=%~dp0install_%date:~-4,4%%date:~-7,2%%date:~-10,2%_%time:~0,2%%time:~3,2%%time:~6,2%.log"
 set "LOG_FILE=%LOG_FILE: =0%"
@@ -90,19 +90,18 @@ call :log "INFO" "Preparando APK de Zoho Assist..."
 if exist "%APK_LOCAL%" (
     call :log "INFO" "APK local encontrado: %APK_LOCAL%"
 
-    :: Verificar MD5 del APK local
-    if not "%MD5_EXPECTED%"=="" (
-        call :log "INFO" "Verificando integridad del APK (MD5)..."
-        for /f "delims=" %%h in ('certutil -hashfile "%APK_LOCAL%" MD5 ^| findstr /v ":" ^| findstr /v "^$"') do set "MD5_ACTUAL=%%h"
-        set "MD5_ACTUAL=!MD5_ACTUAL: =!"
+    if not "%SHA256_EXPECTED%"=="" (
+        call :log "INFO" "Verificando integridad del paquete (SHA-256)..."
+        for /f "delims=" %%h in ('certutil -hashfile "%APK_LOCAL%" SHA256 ^| findstr /v ":" ^| findstr /v "^$"') do set "SHA256_ACTUAL=%%h"
+        set "SHA256_ACTUAL=!SHA256_ACTUAL: =!"
 
-        if /i not "!MD5_ACTUAL!"=="%MD5_EXPECTED%" (
-            call :log "ERROR" "MD5 mismatch! Esperado: %MD5_EXPECTED% | Obtenido: !MD5_ACTUAL!"
+        if /i not "!SHA256_ACTUAL!"=="%SHA256_EXPECTED%" (
+            call :log "ERROR" "SHA-256 mismatch! Esperado: %SHA256_EXPECTED% | Obtenido: !SHA256_ACTUAL!"
             echo [ERROR] Fallo la verificacion de integridad del APK.
             pause
             exit /b 1
         )
-        call :log "OK" "MD5 verificado correctamente."
+        call :log "OK" "SHA-256 verificado correctamente."
     )
 ) else (
     call :log "INFO" "APK local no encontrado. Descargando desde repositorio..."

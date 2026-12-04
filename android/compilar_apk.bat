@@ -45,11 +45,11 @@ if errorlevel 1 goto err
 if errorlevel 1 goto err
 
 echo [6/6] keystore + firma...
-if not exist app\zoho_tpv.keystore (
-    keytool -genkeypair -v -keystore app\zoho_tpv.keystore -alias zoho_tpv -keyalg RSA -keysize 2048 -validity 10000 -storepass tpv2026! -keypass tpv2026! -dname CN=TPV,OU=IT,O=SIE,L=Figueres,ST=Girona,C=ES
-    if errorlevel 1 goto err
-)
-call %BT%\apksigner.bat sign --ks app\zoho_tpv.keystore --ks-pass pass:tpv2026! --ks-key-alias zoho_tpv --v1-signing-enabled true --v2-signing-enabled true --out %OUT%\zoho_tpv_manager_signed.apk %OUT%\aligned.apk
+if "%ANDROID_KEYSTORE%"=="" goto signing_error
+if "%ANDROID_STORE_PASSWORD%"=="" goto signing_error
+if "%ANDROID_KEY_ALIAS%"=="" goto signing_error
+if "%ANDROID_KEY_PASSWORD%"=="" goto signing_error
+call %BT%\apksigner.bat sign --ks "%ANDROID_KEYSTORE%" --ks-pass env:ANDROID_STORE_PASSWORD --ks-key-alias "%ANDROID_KEY_ALIAS%" --key-pass env:ANDROID_KEY_PASSWORD --v1-signing-enabled true --v2-signing-enabled true --out %OUT%\zoho_tpv_manager_signed.apk %OUT%\aligned.apk
 if errorlevel 1 goto err
 
 echo.
@@ -60,4 +60,8 @@ exit /b 0
 :err
 echo.
 echo BUILD_FAILED
+exit /b 1
+
+:signing_error
+echo Define ANDROID_KEYSTORE, ANDROID_STORE_PASSWORD, ANDROID_KEY_ALIAS y ANDROID_KEY_PASSWORD antes de firmar.
 exit /b 1

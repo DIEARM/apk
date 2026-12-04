@@ -11,7 +11,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_FILE="${SCRIPT_DIR}/zoho_tpv_config.json"
 APK_URL="${APK_URL:-https://repo-empresarial.example.com/zoho/assist/latest.apk}"
 APK_LOCAL="${SCRIPT_DIR}/zoho_assist.apk"
-MD5_EXPECTED="${MD5_EXPECTED:-}"
+SHA256_EXPECTED="${SHA256_EXPECTED:-}"
 ADB="${ADB:-adb}"
 LOG_FILE="${SCRIPT_DIR}/install_$(date +%Y%m%d_%H%M%S).log"
 DEVICE=""
@@ -131,23 +131,22 @@ log INFO "Preparando APK de Zoho Assist..."
 if [ -f "${APK_LOCAL}" ]; then
     log INFO "APK local encontrado: ${APK_LOCAL}"
 
-    # Verificar MD5 si se proporciono
-    if [ -n "${MD5_EXPECTED}" ]; then
-        log INFO "Verificando integridad del APK (MD5)..."
-        if command -v md5sum &>/dev/null; then
-            MD5_ACTUAL=$(md5sum "${APK_LOCAL}" | awk '{print $1}')
-        elif command -v md5 &>/dev/null; then
-            MD5_ACTUAL=$(md5 -q "${APK_LOCAL}")
+    if [ -n "${SHA256_EXPECTED:-}" ]; then
+        log INFO "Verificando integridad del paquete (SHA-256)..."
+        if command -v sha256sum &>/dev/null; then
+            SHA256_ACTUAL=$(sha256sum "${APK_LOCAL}" | awk '{print $1}')
+        elif command -v shasum &>/dev/null; then
+            SHA256_ACTUAL=$(shasum -a 256 "${APK_LOCAL}" | awk '{print $1}')
         else
-            log WARN "No se encontro herramienta MD5. Omitiendo verificacion de integridad."
-            MD5_ACTUAL="${MD5_EXPECTED}"
-        fi
-
-        if [ "${MD5_ACTUAL}" != "${MD5_EXPECTED}" ]; then
-            log ERROR "MD5 mismatch! Esperado: ${MD5_EXPECTED} | Obtenido: ${MD5_ACTUAL}"
+            log ERROR "No se encontro herramienta SHA-256; no se puede validar el paquete."
             exit 1
         fi
-        log OK "MD5 verificado correctamente."
+
+        if [ "${SHA256_ACTUAL,,}" != "${SHA256_EXPECTED,,}" ]; then
+            log ERROR "SHA-256 mismatch! Esperado: ${SHA256_EXPECTED} | Obtenido: ${SHA256_ACTUAL}"
+            exit 1
+        fi
+        log OK "SHA-256 verificado correctamente."
     fi
 else
     log INFO "APK local no encontrado. Descargando desde repositorio..."

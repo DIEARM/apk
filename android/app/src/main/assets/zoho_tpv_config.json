@@ -18,8 +18,8 @@
   "zoho_assist": {
     "api_base_url": "https://assist.zoho.com/api/v2",
     "auth_domain": "https://accounts.zoho.com",
-    "apk_download_url": "http://10.0.2.2:8080/zoho/stable/zoho_assist.xapk",
-    "xapk_download_url": "http://10.0.2.2:8080/zoho/stable/zoho_assist.xapk",
+    "apk_download_url": "https://updates.example.com/zoho/stable/zoho_assist.xapk",
+    "xapk_download_url": "https://updates.example.com/zoho/stable/zoho_assist.xapk",
     "official_play_store_url": "https://play.google.com/store/apps/details?id=com.zoho.assist.agent",
     "unattended_access_key": "TEST-UA-KEY-123456789",
     "department_id": "DEP-TEST-987654321",
@@ -30,12 +30,12 @@
   },
 
   "update_repository": {
-    "base_url": "http://10.0.2.2:8080/zoho",
+    "base_url": "https://updates.example.com/zoho",
     "channel": "stable",
     "check_interval_hours": 6,
     "allow_downgrade": false,
     "verify_checksum": true,
-    "checksum_algorithm": "md5",
+    "checksum_algorithm": "sha256",
     "rollback_enabled": true,
     "rollback_keep_versions": 2
   },

@@ -2,6 +2,11 @@ plugins {
     id("com.android.application")
 }
 
+val signingProps = java.util.Properties().apply {
+    val propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) propsFile.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.tpv.zoho.manager"
     compileSdk = 34
@@ -19,10 +24,12 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("zoho_tpv.keystore")
-            storePassword = "tpv2026!"
-            keyAlias = "zoho_tpv"
-            keyPassword = "tpv2026!"
+            val keystorePath = signingProps.getProperty("storeFile")
+                ?: System.getenv("ANDROID_KEYSTORE")
+            if (keystorePath != null) storeFile = file(keystorePath)
+            storePassword = signingProps.getProperty("storePassword") ?: System.getenv("ANDROID_STORE_PASSWORD") ?: ""
+            keyAlias = signingProps.getProperty("keyAlias") ?: System.getenv("ANDROID_KEY_ALIAS") ?: ""
+            keyPassword = signingProps.getProperty("keyPassword") ?: System.getenv("ANDROID_KEY_PASSWORD") ?: ""
             // v1 (JAR) + v2 para que también instale en Android 7/ROMs antiguas.
             enableV1Signing = true
             enableV2Signing = true

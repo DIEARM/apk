@@ -28,7 +28,7 @@ public final class ConfigStore {
     private static final String TAG = "ConfigStore";
     public static final String CONFIG_FILENAME = "zoho_tpv_config.json";
 
-    private static final String DEFAULT_BASE_URL = "http://10.0.2.2:8080/zoho";
+    private static final String DEFAULT_BASE_URL = "https://updates.example.com/zoho";
     private static final String DEFAULT_CHANNEL = "stable";
     private static final String DEFAULT_PACKAGE_URL =
         DEFAULT_BASE_URL + "/" + DEFAULT_CHANNEL + "/zoho_assist.xapk";

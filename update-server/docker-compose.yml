@@ -12,6 +12,13 @@ services:
     environment:
       - HOST=0.0.0.0
       - PORT=8080
+      - UPLOAD_API_KEY=${UPLOAD_API_KEY:?Set UPLOAD_API_KEY in update-server/.env}
+      - MAX_UPLOAD_BYTES=${MAX_UPLOAD_BYTES:-536870912}
+      - RELEASE_PACKAGE=${RELEASE_PACKAGE:-zoho_assist.xapk}
+      - RELEASE_VERSION=${RELEASE_VERSION:?Set RELEASE_VERSION in update-server/.env}
+      - RELEASE_VERSION_CODE=${RELEASE_VERSION_CODE:?Set RELEASE_VERSION_CODE in update-server/.env}
+      - RELEASE_MIN_SDK=${RELEASE_MIN_SDK:-22}
+      - RELEASE_CHANGELOG=${RELEASE_CHANGELOG:-}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]

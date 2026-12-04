@@ -88,7 +88,7 @@ Check 9 "Proceso vivo" {
 }
 
 # 10
-Write-Host "`n[10] MD5 — Comparar manualmente con manifest.json del repositorio"
+Write-Host "`n[10] SHA-256 — Comparar con el manifiesto del repositorio"
 
 # Resultado
 Write-Host "`n=============================================" -ForegroundColor Cyan

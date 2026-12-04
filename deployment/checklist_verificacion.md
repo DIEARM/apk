@@ -17,7 +17,7 @@
 | **7** | **Configuración JSON presente en dispositivo** | `adb shell ls -la /sdcard/zoho_tpv_config.json` | Debe existir y tener tamaño > 0 bytes | ☐ |
 | **8** | **Conectividad de red activa** | `adb shell ping -c 2 -W 5 assist.zoho.com` | 0% packet loss (o al menos 1 paquete recibido en redes con restricciones) | ☐ |
 | **9** | **Aplicación en ejecución (proceso vivo)** | `adb shell ps \| grep com.zoho.assist` | Debe aparecer al menos un proceso de Zoho Assist | ☐ |
-| **10** | **Checksum MD5 del APK en dispositivo coincide con repositorio** | Comparar `md5sum` del APK local con el valor en `manifest.json` del repositorio | Coincidencia exacta | ☐ |
+| **10** | **SHA-256 del paquete coincide con el manifiesto** | Comparar `sha256sum` del paquete con `sha256` en `manifest.json` | Coincidencia exacta | ☐ |
 
 ---
 
@@ -60,7 +60,7 @@ adb -s "$DEVICE" shell "ping -c 2 -W 5 assist.zoho.com 2>&1" | tail -1
 echo "[9] Proceso vivo:"
 adb -s "$DEVICE" shell ps | grep -q "com.zoho.assist" && echo "  ✅ OK" || echo "  ❌ FALLO"
 
-echo "[10] Verificar MD5 — comparar manualmente con manifest.json del repositorio"
+echo "[10] Verificar SHA-256 — comparar con manifest.json del repositorio"
 echo ""
 
 echo "=== Verificación completada ==="
@@ -106,7 +106,7 @@ Write-Host "`n[9] Proceso vivo:"
 $proc = adb -s $DeviceSerial shell ps | Select-String "com.zoho.assist"
 if ($proc) { Write-Host "  ✅ OK" } else { Write-Host "  ❌ FALLO" }
 
-Write-Host "`n[10] MD5: Comparar manualmente con manifest.json del repositorio"
+Write-Host "`n[10] SHA-256: Comparar con manifest.json del repositorio"
 
 Write-Host "`n=== Verificación completada ==="
 ```
@@ -134,20 +134,20 @@ Write-Host "`n=== Verificación completada ==="
 
 ---
 
-## Checksums MD5 de Referencia
+## SHA-256 de Referencia
 
 > **IMPORTANTE**: Estos valores deben actualizarse con cada nueva versión desplegada.
 
 ```
-# Generar MD5 del APK oficial
+# Generar SHA-256 del paquete oficial
 # Linux/macOS:
-md5sum zoho_assist.apk
+sha256sum zoho_assist.xapk
 # Windows:
-certutil -hashfile zoho_assist.apk MD5
+certutil -hashfile zoho_assist.xapk SHA256
 
 # Versión actual (2026-05-21):
-# zoho_assist.apk  MD5: [PENDIENTE_DE_CALCULAR]
-# manifest.json    MD5: [PENDIENTE_DE_CALCULAR]
+# zoho_assist.xapk SHA256: [PENDIENTE_DE_CALCULAR]
+# manifest.json    SHA256: [PENDIENTE_DE_CALCULAR]
 ```
 
 ---
