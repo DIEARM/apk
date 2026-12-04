@@ -15,6 +15,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <queries>
+        <package android:name="com.zoho.assist.agent" />
+    </queries>
+
     <application
         android:name=".TpvManagerApp"
         android:allowBackup="false"
@@ -22,7 +26,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:theme="@style/Theme.ZohoTPV"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
 
         <!-- FileProvider propio (sin AndroidX) -->
         <provider

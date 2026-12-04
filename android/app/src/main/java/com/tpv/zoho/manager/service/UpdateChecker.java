@@ -139,13 +139,13 @@ public class UpdateChecker {
         callback.onStatus("Descargando Zoho Assist " + manifest.version);
         File apkFile = downloadPackage(context, apkUrl);
 
-        if (manifest.md5 != null && manifest.md5.trim().length() > 0) {
-            String actualMd5 = md5(apkFile);
-            if (!manifest.md5.equalsIgnoreCase(actualMd5)) {
+        String expectedSha256 = manifest.sha256;
+        if (expectedSha256 == null || expectedSha256.trim().isEmpty()) {
+            throw new IllegalStateException("El manifiesto no incluye SHA-256");
+        }
+        if (!expectedSha256.equalsIgnoreCase(sha256(apkFile))) {
                 apkFile.delete();
-                throw new IllegalStateException("MD5 inválido. Esperado "
-                    + manifest.md5 + ", obtenido " + actualMd5);
-            }
+                throw new IllegalStateException("SHA-256 inválido para el paquete descargado");
         }
 
         callback.onUpdateReady(apkFile, manifest);
@@ -373,8 +373,8 @@ public class UpdateChecker {
         return dir;
     }
 
-    private static String md5(File file) throws Exception {
-        MessageDigest digest = MessageDigest.getInstance("MD5");
+    private static String sha256(File file) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
         try (FileInputStream in = new FileInputStream(file)) {
             byte[] buffer = new byte[8192];
             int read;

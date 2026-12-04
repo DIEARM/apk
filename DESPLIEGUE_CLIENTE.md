@@ -67,11 +67,21 @@ Ese archivo tiene prioridad sobre la configuración incluida en el APK.
 ### Probar el servidor
 
 ```bash
-curl http://servidor.empresa.com:8080/health
-curl -I http://servidor.empresa.com:8080/zoho/stable/zoho_assist.xapk
+curl https://servidor.empresa.com/health
+curl -I https://servidor.empresa.com/zoho/stable/zoho_assist.xapk
 ```
 
 El servidor de ejemplo está en `update-server/server.py`:
+
+```bash
+cd update-server
+cp .env.example .env
+# Configura .env con una clave aleatoria y los metadatos correctos.
+docker compose up -d
+```
+
+El servicio Python directo es solo para pruebas locales. En producción, publica
+el servidor detrás de un proxy HTTPS y configura la misma URL HTTPS en la app.
 
 ```bash
 cd update-server

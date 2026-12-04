@@ -89,7 +89,7 @@
   "version_code": 42100,
   "release_date": "2026-05-15",
   "apk_url": "https://repo-empresarial.example.com/zoho/stable/zoho_assist.apk",
-  "md5": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+  "sha256": "<64-character-hex-digest>",
   "min_sdk": 24,
   "changelog": "Corrección de bugs y mejoras de estabilidad."
 }
@@ -325,7 +325,7 @@ adb shell am start-foreground-service com.zoho.assist/.service.RemoteService
 - **APK firmado oficialmente** — No usar APKs de fuentes no verificadas
 - **HTTPS obligatorio** para todas las comunicaciones con el repositorio
 - **Certificate pinning** habilitado en configuración
-- **Checksums MD5** verificados en cada descarga
+- **Checksums SHA-256** verificados en cada descarga
 - **Logs anonimizados** (`anonymize_pii: true`)
 - **Grabación de sesiones** retenida 90 días por compliance
 

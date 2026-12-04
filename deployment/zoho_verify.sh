@@ -82,7 +82,7 @@ check 9 "Proceso vivo" \
 
 # 10
 echo ""
-echo "[10] MD5 — Comparar manualmente con manifest.json del repositorio"
+echo "[10] SHA-256 — Comparar con el manifiesto del repositorio"
 
 echo ""
 echo "============================================="

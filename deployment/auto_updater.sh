@@ -121,7 +121,7 @@ get_latest_version_info() {
     LATEST_VERSION=$(echo "${manifest}" | jq -r '.version // empty' 2>/dev/null || echo "")
     LATEST_VERSION_CODE=$(echo "${manifest}" | jq -r '.version_code // empty' 2>/dev/null || echo "0")
     APK_URL=$(echo "${manifest}" | jq -r '.apk_url // empty' 2>/dev/null || echo "")
-    APK_MD5=$(echo "${manifest}" | jq -r '.md5 // empty' 2>/dev/null || echo "")
+    APK_SHA256=$(echo "${manifest}" | jq -r '.sha256 // empty' 2>/dev/null || echo "")
 
     if [ -z "${LATEST_VERSION}" ] || [ -z "${APK_URL}" ]; then
         log ERROR "Manifiesto invalido o incompleto. Campos requeridos: version, apk_url"
@@ -134,7 +134,7 @@ get_latest_version_info() {
 download_apk() {
     local url="$1"
     local output="$2"
-    local expected_md5="$3"
+    local expected_sha256="$3"
 
     log INFO "Descargando APK desde: ${url}"
 
@@ -165,25 +165,30 @@ download_apk() {
 
     log INFO "APK descargado: ${size} bytes"
 
-    # Verificar MD5 si se solicito
-    if [ "${VERIFY_CHECKSUM}" = "true" ] && [ -n "${expected_md5}" ]; then
-        log INFO "Verificando checksum MD5..."
-        local actual_md5
-        if command -v md5sum &>/dev/null; then
-            actual_md5=$(md5sum "${output}" | awk '{print $1}')
-        elif command -v md5 &>/dev/null; then
-            actual_md5=$(md5 -q "${output}")
-        else
-            log WARN "Herramienta MD5 no disponible. Omitiendo verificacion."
-            return 0
-        fi
-
-        if [ "${actual_md5}" != "${expected_md5}" ]; then
-            log ERROR "Checksum mismatch! Esperado: ${expected_md5} Obtenido: ${actual_md5}"
+    if [ "${VERIFY_CHECKSUM}" = "true" ]; then
+        if [ -z "${expected_sha256}" ]; then
+            log ERROR "Manifiesto sin SHA-256; se rechaza la descarga."
             rm -f "${output}"
             return 1
         fi
-        log OK "Checksum MD5 verificado correctamente."
+        log INFO "Verificando checksum SHA-256..."
+        local actual_sha256
+        if command -v sha256sum &>/dev/null; then
+            actual_sha256=$(sha256sum "${output}" | awk '{print $1}')
+        elif command -v shasum &>/dev/null; then
+            actual_sha256=$(shasum -a 256 "${output}" | awk '{print $1}')
+        else
+            log ERROR "No hay herramienta SHA-256 disponible."
+            rm -f "${output}"
+            return 1
+        fi
+
+        if [ "${actual_sha256,,}" != "${expected_sha256,,}" ]; then
+            log ERROR "Checksum mismatch! Esperado: ${expected_sha256} Obtenido: ${actual_sha256}"
+            rm -f "${output}"
+            return 1
+        fi
+        log OK "Checksum SHA-256 verificado correctamente."
     fi
 
     return 0
@@ -368,7 +373,7 @@ main() {
 
     # Descargar APK
     local download_path="${SCRIPT_DIR}/zoho_assist_update_${LATEST_VERSION}.apk"
-    download_apk "${APK_URL}" "${download_path}" "${APK_MD5}" || {
+    download_apk "${APK_URL}" "${download_path}" "${APK_SHA256}" || {
         log ERROR "No se pudo descargar la actualizacion."
         exit 1
     }
