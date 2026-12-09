@@ -59,15 +59,18 @@ public class ZohoInstallService extends Service {
     private static final String TAG = "ZohoInstallService";
 
     public static final String ACTION_INSTALL = "com.tpv.zoho.manager.INSTALL_ZOHO";
+    public static final String ACTION_INSTALL_ADDON = "com.tpv.zoho.manager.INSTALL_ZOHO_ADDON";
     public static final String ACTION_INSTALL_PROGRESS = "com.tpv.zoho.manager.INSTALL_PROGRESS";
     public static final String ACTION_INSTALL_FINISHED = "com.tpv.zoho.manager.INSTALL_FINISHED";
 
     private static final String EXTRA_APK_PATH = "apk_path";
     private static final String EXTRA_APK_URL = "apk_url";
+    public static final String EXTRA_IS_ADDON = "is_zoho_addon";
 
     private static final String XAPK_FILENAME = "zoho_assist.xapk";
     private static final String APK_FILENAME = "zoho_assist.apk";
     private static final String BUNDLED_XAPK = "zoho_assist.xapk";
+    private static final String ADDON_PACKAGE = "com.zoho.remoteplugin.universal";
     private static final String SOURCE_FILENAME = ".package_source";
 
     private static final String CHANNEL_ID = "zoho_install";
@@ -101,7 +104,8 @@ public class ZohoInstallService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null || !ACTION_INSTALL.equals(intent.getAction())) {
+        if (intent == null || (!ACTION_INSTALL.equals(intent.getAction())
+            && !ACTION_INSTALL_ADDON.equals(intent.getAction()))) {
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -117,10 +121,13 @@ public class ZohoInstallService extends Service {
             return START_NOT_STICKY;
         }
 
-        final String packagePath = intent.getStringExtra(EXTRA_APK_PATH);
-        final String packageUrl = intent.getStringExtra(EXTRA_APK_URL);
-
-        executor.execute(() -> runInstall(packagePath, packageUrl));
+        if (ACTION_INSTALL_ADDON.equals(intent.getAction())) {
+            executor.execute(this::runAddonInstall);
+        } else {
+            final String packagePath = intent.getStringExtra(EXTRA_APK_PATH);
+            final String packageUrl = intent.getStringExtra(EXTRA_APK_URL);
+            executor.execute(() -> runInstall(packagePath, packageUrl));
+        }
         return START_NOT_STICKY;
     }
 
@@ -145,6 +152,12 @@ public class ZohoInstallService extends Service {
 
     private void runInstall(String packagePath, String packageUrl) {
         try {
+            // Deja preparados los dos paquetes desde la pulsación inicial. El Add-On
+            // se instalará después de Zoho Assist, cuando Android haya confirmado
+            // correctamente la instalación de la aplicación principal.
+            progress("Preparando Zoho Assist y Universal Add-On...", 0, true);
+            prepareAddonPackageSet();
+
             progress("Buscando paquete de Zoho Assist...", 0, true);
 
             File packageFile = locateOrDownload(packagePath, packageUrl);
@@ -167,6 +180,67 @@ public class ZohoInstallService extends Service {
             Log.e(TAG, "Error durante la instalación", t);
             fail(mensaje(t));
         }
+    }
+
+    private void runAddonInstall() {
+        try {
+            progress("Preparando Zoho Assist Universal Add-On...", 0, true);
+            List<File> files = prepareAddonPackageSet();
+            android.content.pm.PackageInfo info = getPackageManager().getPackageArchiveInfo(
+                files.get(0).getAbsolutePath(), 0);
+            try {
+                android.content.pm.PackageInfo installed = getPackageManager()
+                    .getPackageInfo(ADDON_PACKAGE, 0);
+                if (installed.versionCode >= info.versionCode) {
+                    finishWith(PackageInstaller.STATUS_SUCCESS,
+                        "Zoho Assist Universal Add-On ya está instalado y actualizado.");
+                    return;
+                }
+            } catch (PackageManager.NameNotFoundException ignored) { }
+            installPackageSet(files, isDeviceOwner(), true);
+        } catch (Throwable t) {
+            Log.e(TAG, "No se pudo instalar Zoho Assist Universal Add-On", t);
+            fail("No se pudo instalar Zoho Assist Universal Add-On: " + mensaje(t));
+        }
+    }
+
+    /** Extrae y valida los APK del Add-On al comenzar la operación principal. */
+    private List<File> prepareAddonPackageSet() throws Exception {
+        File dir = new File(getCacheDir(), "zoho_universal_addon");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IllegalStateException("No se pudo crear la carpeta del complemento");
+        }
+        String[] assets = {
+            "zoho_universal_addon.apk",
+            "zoho_universal_addon_config_es.apk",
+            "zoho_universal_addon_config_xxhdpi.apk"
+        };
+        String[] installNames = {"base.apk", "config.es.apk", "config.xxhdpi.apk"};
+        List<File> files = new ArrayList<>();
+        for (int i = 0; i < assets.length; i++) {
+            File out = new File(dir, installNames[i]);
+            if (!out.isFile() || out.length() == 0) {
+                File temp = new File(dir, installNames[i] + ".part");
+                try (InputStream in = getAssets().open(assets[i]);
+                     FileOutputStream fos = new FileOutputStream(temp)) {
+                    byte[] buffer = new byte[32 * 1024];
+                    int count;
+                    while ((count = in.read(buffer)) != -1) fos.write(buffer, 0, count);
+                    fos.getFD().sync();
+                }
+                if (!temp.renameTo(out)) {
+                    deleteIfExists(temp);
+                    throw new IllegalStateException("No se pudo preparar " + installNames[i]);
+                }
+            }
+            files.add(out);
+        }
+        android.content.pm.PackageInfo info = getPackageManager()
+            .getPackageArchiveInfo(files.get(0).getAbsolutePath(), 0);
+        if (info == null || !ADDON_PACKAGE.equals(info.packageName)) {
+            throw new IllegalStateException("El complemento incluido no es válido");
+        }
+        return files;
     }
 
     private String mensaje(Throwable t) {
@@ -633,6 +707,10 @@ public class ZohoInstallService extends Service {
     // ── Instalación ──────────────────────────────────────────────
 
     private void installPackageSet(List<File> apkFiles, boolean unattended) {
+        installPackageSet(apkFiles, unattended, false);
+    }
+
+    private void installPackageSet(List<File> apkFiles, boolean unattended, boolean addon) {
         try {
             if (apkFiles == null || apkFiles.isEmpty()) {
                 throw new IllegalArgumentException("No hay APKs compatibles para instalar");
@@ -677,6 +755,7 @@ public class ZohoInstallService extends Service {
 
                 Intent confirm = new Intent(this, InstallResultReceiver.class);
                 confirm.setAction("com.tpv.zoho.manager.INSTALL_DONE");
+                confirm.putExtra(EXTRA_IS_ADDON, addon);
                 int pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     pendingFlags |= PendingIntent.FLAG_MUTABLE;
@@ -975,5 +1054,15 @@ public class ZohoInstallService extends Service {
 
     public static void start(Context context) {
         start(context, null, null);
+    }
+
+    public static void startAddon(Context context) {
+        Intent intent = new Intent(context, ZohoInstallService.class);
+        intent.setAction(ACTION_INSTALL_ADDON);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.startForegroundService(intent);
+        } else {
+            context.startService(intent);
+        }
     }
 }

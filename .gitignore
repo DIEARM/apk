@@ -1,5 +1,8 @@
 # Android
 *.apk
+!android/app/src/main/assets/zoho_universal_addon.apk
+!android/app/src/main/assets/zoho_universal_addon_config_es.apk
+!android/app/src/main/assets/zoho_universal_addon_config_xxhdpi.apk
 *.ap_
 *.dex
 *.class

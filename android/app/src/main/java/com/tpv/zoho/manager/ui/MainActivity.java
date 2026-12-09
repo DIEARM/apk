@@ -533,7 +533,7 @@ public class MainActivity extends Activity {
         int status = intent.getIntExtra("status", PackageInstaller.STATUS_FAILURE);
         String message = intent.getStringExtra("message");
         if (status == PackageInstaller.STATUS_SUCCESS) {
-            Toast.makeText(this, "Zoho Assist instalado correctamente",
+            Toast.makeText(this, message != null ? message : "Instalación completada",
                 Toast.LENGTH_LONG).show();
         } else {
             Toast.makeText(this, message != null ? message : "La instalación no se completó",

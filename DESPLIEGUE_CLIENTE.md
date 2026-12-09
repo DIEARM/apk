@@ -5,6 +5,11 @@ Zoho TPV Manager incluye el paquete de Zoho Assist: el cliente solo tiene que
 instalar la app y pulsar **INSTALAR ZOHO ASSIST**. No necesita configurar ningún
 servidor para la instalación inicial.
 
+La app también incluye Zoho Assist Universal Add-On y solicita instalarlo tras
+Zoho Assist. Android puede pedir confirmación para cada paquete. Después hay que
+activar el servicio de Accesibilidad de “Zoho Assist Universal Addon” en Ajustes
+para habilitar el control remoto.
+
 ## 0. Descarga del APK
 
 El APK está publicado en GitHub Releases, así que no depende de que tu PC esté

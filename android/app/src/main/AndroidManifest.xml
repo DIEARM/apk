@@ -17,6 +17,7 @@
 
     <queries>
         <package android:name="com.zoho.assist.agent" />
+        <package android:name="com.zoho.remoteplugin.universal" />
     </queries>
 
     <application

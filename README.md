@@ -41,7 +41,7 @@ zoho-tpv-manager/
 
 ## Características
 
-- **Instalación automática**: Busca `zoho_assist.apk` en Descargas y lo instala
+- **Instalación incluida**: Instala Zoho Assist y, después, Zoho Assist Universal Add-On desde los APKs incluidos
 - **Auto-actualización**: Verifica y descarga nuevas versiones desde repositorio privado
 - **Control remoto**: AccessibilityService + DeviceAdmin para sesiones sin confirmaciones
 - **Screen sharing**: MediaProjection para compartir pantalla

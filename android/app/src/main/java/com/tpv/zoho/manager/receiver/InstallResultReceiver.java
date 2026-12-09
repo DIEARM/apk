@@ -25,6 +25,7 @@ public class InstallResultReceiver extends BroadcastReceiver {
             PackageInstaller.EXTRA_STATUS,
             PackageInstaller.STATUS_FAILURE);
         String detail = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+        boolean addon = intent.getBooleanExtra(ZohoInstallService.EXTRA_IS_ADDON, false);
         Log.i(TAG, "PackageInstaller status=" + status + " detail=" + detail);
 
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
@@ -41,7 +42,9 @@ public class InstallResultReceiver extends BroadcastReceiver {
 
         String message;
         if (status == PackageInstaller.STATUS_SUCCESS) {
-            message = "Zoho Assist instalado correctamente";
+            message = addon
+                ? "Universal Add-On instalado. Activa su servicio en Ajustes > Accesibilidad."
+                : "Zoho Assist instalado correctamente. Preparando Universal Add-On...";
         } else {
             message = "Error instalando Zoho Assist"
                 + (detail != null && detail.trim().length() > 0 ? ": " + detail : "");
@@ -49,5 +52,8 @@ public class InstallResultReceiver extends BroadcastReceiver {
 
         Toast.makeText(context, message, Toast.LENGTH_LONG).show();
         ZohoInstallService.onInstallResult(context, status, message);
+        if (status == PackageInstaller.STATUS_SUCCESS && !addon) {
+            ZohoInstallService.startAddon(context);
+        }
     }
 }
